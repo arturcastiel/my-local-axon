@@ -170,3 +170,14 @@ branch:         main
 - Fieldbook PR #3 (8b04e9d, tag + release v0.5.0): lesson 30 C (65° polygon, top_trace="auto",
   15 m slide, volume −1.2 % vs wedge), B PNG optional, lesson 25 uses top_trace (identical
   output); docs + pins 0.4.0 + inventory. 46 tests (30 lessons) pass; CI red only for the secret.
+
+## SESSION RESUME — 2026-11-04T10:16:45Z
+project:         fault-z-slide
+phase:           4-limits
+workflow-step:   done (4-limits complete; next phase not chosen)
+branch:          main  (git: main  ✓ — fault-projections 247507e v0.4.0 · cpg2python 7d98aeb v0.4.0 · fieldbook 8b04e9d v0.5.0; all clean, = origin)
+shadow:          fresh:0 stale:0 branch-stale:0 (index empty)
+reviewer:        no PR in review
+prohibitions:    8 active (project seeds; 4-limits has no _dont-do.md)
+open:            fieldbook secret FAULT_PROJECTIONS_TOKEN still unset — CI red (last run 2026-10-28)
+
