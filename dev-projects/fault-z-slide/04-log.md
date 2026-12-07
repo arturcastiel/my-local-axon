@@ -181,3 +181,91 @@ reviewer:        no PR in review
 prohibitions:    8 active (project seeds; 4-limits has no _dont-do.md)
 open:            fieldbook secret FAULT_PROJECTIONS_TOKEN still unset — CI red (last run 2026-10-28)
 
+
+## SESSION START — 2026-11-05T09:29:55Z
+project:        fault-z-slide
+phase:          5-dip
+workflow-step:  build
+branch:         feat/fault-dip
+
+## 2026-11-05 — Phase 5-dip: fault dip angle + 4-limits open items (local, uncommitted)
+- User: new top priority — set a fault's dip angle by tilting pillar COORD, adjacent pillars
+  modified smoothly, no degenerate cells; fix the rest; full autonomy grant ("test prove").
+- fault-projections feat/fault-dip: dip.py (Dip/dip_grid/dip_deck), Throw.layers + deck K
+  range, realized_throw(horizon), Z-only error, surface_top_trace MST order, adapt
+  polish="auto" + min_jacobian. 303 passed (2 local matplotlib-3D failures, also on main),
+  ruff + mypy clean. ADR-501..506. Push/PR pending user OK.
+- Local commit 467c2a5 (feat/fault-dip); review findings fixed (local pin, blind-fault report horizon); 304 passed.
+- PR #8 merged (75f6dd2), CI green. Push needed the gh credential helper (stored git credential = thevilman).
+- Docs (user: properly documented, several honest examples): fieldbook PR #4 merged (c3c2643,
+  v0.6.0, lesson 31 cases A-J incl. Norne; learn + method pages, figures; 47 passed, strict
+  build OK; CI red only for unset FAULT_PROJECTIONS_TOKEN). fault-projections PR #9 merged
+  (977c95c, examples/dip_fault.py + smoke test; CI green). Lesson 31 re-run on main: all pass.
+
+## 2026-11-05 — Phase 5-dip: stress cases + fault zones (shipped)
+- User: 15+ stress cases mixing dip with other features; BEFORE/AFTER photos of all; -D/+D
+  fault zones (select; optionally confine); default whole domain with a fixed grid outline.
+- Bugs found and fixed in fp: plan-only dip gate (3-D hex gate added), slide had no shape gate
+  (min_jacobian), Shepard spread strained rigid hanging wall, S-trace slide tear, T-junction
+  pinch, sheared-grid roller rim, twisted-face zone distance (21.7 m on Norne), coincident-fault
+  ties. fp PR #10 (b4a9f04) + #11 mypy fix (48dd1ec), CI green.
+- Fieldbook PR #5 merged (ba7960d): lessons 32 and 33, 3 pages, 33 PNGs; CI workflow pin was
+  stale (247507e) → 48dd1ec. Honest change: Norne BC 65° middle pivot now fails the stricter gate.
+- Fieldbook PR #6 merged (8f84205): Workflows section — chooser + 8 task flowcharts (stair-step,
+  full 3D, 2D/2.5D deformation, slide, slide + pillar shift, dip angle, zones, field deck), 7 computed
+  before/after illustrations, at-a-glance; tools/figures/workflows.py; every page code block executed;
+  README/home gallery; DipResult.slide doc row fixed (dip_grid fills it; res.grid = dip alone).
+- Fieldbook PR #7 merged (a03c6ad): limit documented — a full-3D staircase (dipping fault) cannot be
+  slid (slide_deck: SlideError, 3 parallel lines); slide it via workflow 5 A (adapt_grid top_trace=auto,
+  45.1°/15 m) or B (dip_grid slide=, 45.0°/15 m). Vertical 3D faults slide (K range → layers); horizontal refused.
+- Fieldbook PR #8 merged (1d9965f): CI green via read-only deploy key on fault-projections
+  (secret FAULT_PROJECTIONS_DEPLOY_KEY) + .gitattributes (*.grdecl -text) for the Windows hash test.
+- cpg2python PR #50 merged (09affc9): morph_pillars zeroed a pillar's base move when its top target
+  was already met (route A on a plane whose top trace lies on a pillar line stayed 90°, ok=True).
+  Regression test added; fault-projections 328 passed and fieldbook 49 passed with the fix.
+- Fieldbook PR #9 merged (a5d20f0): workflow 9 (slide a 3D fault surface: vertical as projected,
+  dipping via routes A/B, horizontal refused), ill-9/flow-9/why-pillars/concepts, index
+  "What the workflows cannot do", full-3d 355/445 correction, pin cpg2unstructured 09affc9.
+
+## SESSION RESUME — 2026-11-11T12:55:19Z
+project:         fault-z-slide
+phase:           5-dip
+workflow-step:   done (5-dip shipped; v0.5.0 release not yet asked)
+branch:          main  (git: main  ✓)
+shadow:          fresh:0 stale:0 branch-stale:0
+reviewer:        no PR in review
+prohibitions:    9 active (0 promoted)
+
+## 2026-11-11 — Workflow 5 NNC benchmark (Flow passed; ECLIPSE pending)
+- Owner requested a small model checking faults, NNCs and simulator results for slide +
+  pillar shift, then a detailed document. Added fieldbook tools/benchmark_workflow5_nnc.py,
+  tests/test_workflow5_benchmark.py and docs/workflows/nnc-benchmark.md (linked from workflow
+  5 and the wiki navigation). No library implementation changed; no commits or pushes.
+- Ten 6x2x4-cell cases: baseline, routes A/B dip, throws 5/10/15 m, MULTFLT 0.5/0 and NONNC.
+  Independent interval/pillar-area reference agrees with library topology; Flow 2025.10
+  generates exactly the expected pairs (15 m: ten cross-layer NNCs), and independent
+  half-transmissibility calculation agrees to max 4.814e-7 relative error. MULTFLT=0.5
+  halves each T; MULTFLT=0 and NONNC remove flow connections; both settle to zero rate.
+  Global water balance max 3.829e-8 relative; all cases reach 30 days. Eight tests, ruff,
+  docs links and strict MkDocs 1.6.1 build pass.
+- Separate findings: route A's requested 60-degree plane fits approximately (actual pillar
+  normal-section inclinations 63.869..67.744); route B is exactly 60 degrees. Teaching
+  write_deck/faults_text appends FAULTDIM in GRID, rejected by Flow; benchmark uses separate
+  grid/fault includes and FAULTDIM in RUNSPEC. Neither finding was hidden or fixed upstream.
+- Delivered checked ZIP C:\manipulation\workflow5-nnc-benchmark-2026-11-11.zip, extracted
+  under C:\manipulation\workflow5-nnc-benchmark-2026-11-11\workflow5-nnc\.
+  BENCHMARK.html/md, three figures, ten decks, Flow results, comparison CSVs, manifest,
+  SHA256.json and reproduction script. Source evidence: fieldbook output/workflow5-nnc/.
+- NEXT: owner runs ECLIPSE 100, ideally all ten, priority B_THROW15/A_THROW15/B_HALF/
+  B_SEALED/B_NONNC, preserves inputs and returns EGRID/INIT/SMSPEC/UNSMRY/UNRST + PRT.
+  Commercial ECLIPSE acceptance remains unverified. No claim for tips/branches/blind faults,
+  inactive/pinch neighbours, field-scale warping or multiphase displacement.
+
+## SESSION RESUME — 2026-11-16T07:47:38Z
+project:         fault-z-slide
+phase:           5-dip
+workflow-step:   done (5-dip shipped; v0.5.0 release not yet asked)
+branch:          main  (git: main  ✓ — fp 48dd1ec · cpg2python 09affc9 · fieldbook a5d20f0 + uncommitted NNC benchmark)
+shadow:          fresh:0 stale:0 branch-stale:0
+reviewer:        no PR in review
+prohibitions:    9 active (0 promoted)

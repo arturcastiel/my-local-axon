@@ -1,0 +1,26 @@
+{
+  "seat": "reservoir-simulation-specialist",
+  "round": 2,
+  "reason": "Evaluated independently in order B,D,A,C. B has a strong keyword contract but leaves the opening result sentences and exact demonstrated placement insufficiently specified. D earns all ten locked structural criteria under the explicitly provisional audience/slot: its written opening, teaching order, separate evidence stages, reuse map, two budgets and fail-closed ownership gates are usable. A has a strong project-result spine but retains summary shorthand and ambiguous RUNSPEC/GRID/EDIT wording. C separates cases better than a continuous-hypothesis narrative suggests, but retains summary shorthand and less explicit implementation gates. Narrow checks against nnc-benchmark.md, field-deck.md and simulator_deck confirm D: geometry differs from FAULTS/MULTFLT; master stays untouched while active references change in a copy; FAULTDIM is in RUNSPEC, separate grid/fault includes and MULTFLT are in GRID; actual written output is read back. Norne geometry/file evidence stays separate from the 48-active-cell, ten-case Flow pairs/area/two-point-T/global-water-balance evidence. D invents neither ECLIPSE execution nor D2 results; achieved route-A geometry is not assumed exact, and simulator-generated connections are distinguished from explicit NNC/EDITNNC inputs and library pinch bridging. Gain: stronger physical/evidence boundaries and traceability. Loss: more framing and proof-stage density, explicitly managed by timed routes and appendix. No remaining skeleton-level defect identified; 10/10 readiness is not empirical talk success. Confidence is limited by documentary verification, unrehearsed delivery and the absence of a comparable-talk base rate, not by an invented requirement for another simulation.",
+  "answer": "D",
+  "confidence": 0.91,
+  "option_scores": {
+    "A": 7.5,
+    "B": 7,
+    "C": 7.5,
+    "D": 9
+  },
+  "quality_scores": {
+    "D": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
+  "remaining_defects": [],
+  "dissent_class": "NONE",
+  "evidence_that_would_change_view": "A source inconsistency in the demonstrated keyword placement, read-back or benchmark checks would lower R4/R5. A confirmed slot that neither route can satisfy without losing caveats would require revising R8. Rehearsal showing persistent Norne/Flow or achieved/target-geometry confusion would trigger structural simplification. Commercial ECLIPSE outputs could change that pending evidence status, but are not required to pass this honest skeleton.",
+  "premortem": [
+    "Dense opening/proof builds overrun; rehearse both routes and switch routes rather than remove evidence boundaries.",
+    "Adjacent demonstrations are mistaken for one validated field model; preserve visible case labels, separate Norne/Flow imagery and achieved-geometry annotations.",
+    "A runnable-copy integration retains stale active geometry/fault definitions or promotes the teaching writer workaround to a fix; enforce include/name checks and keep writer/ECLIPSE gates pending."
+  ],
+  "advisory_only": true,
+  "human_review_required": true
+}

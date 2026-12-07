@@ -1,0 +1,1 @@
+- 2026-11-27: never present reflections, lessons or causes that the team did not state; ask instead.

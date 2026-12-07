@@ -1,0 +1,78 @@
+# FaultGeometry close-out — how to present deck v3
+
+Meeting: Ideation Challenge 2026 close-out, 1 December 2026, on site, small committee.
+Deck: `Ideation-Closeout-v3.html` — 15 slides (backups sit below their slide, ↓). **S** opens the speaker view with
+the notes; **→** steps through each slide's stages; **M** toggles motion.
+
+## The story in one line
+
+> *We made the fault a parameter the data can move. It works, it is verified, and it handles complex faults; the
+> data-assimilation cases show what it buys us. Next: richer geology, better data, real fields — the route to TRL 5.*
+
+## The arc: five questions, one per act (~18 min + questions)
+
+| Act | Slides | The question | Time |
+|---|---|---|---|
+| 1 · The idea | 01–03 | What did we set out to do, what do we have, and why? | 3.5 min |
+| 2 · The tool | 04–09 | Why a library, how we built it, and what it can do | 8 min |
+| 3 · The test | 10–11 | Can the data move the fault? | 3 min |
+| 4 · Looking back | 12–13 | Is it promising, and what would we change? | 3 min |
+| 5 · Looking forward | 14–15 | What next, toward TRL 5? | 1.5 min |
+
+Holger's asks and where they are answered:
+
+| Ask in the e-mail | Slide |
+|---|---|
+| execution, way of working | 02 (what we have now), 12 (what worked, what was critical) |
+| realized impact | 02, 05 (verified against OPM Flow), 06–09 (what it can do) |
+| potential impact, user groups | 12 |
+| technical maturity (TRL) | 12 |
+| positive and critical reflections | 12, 13 |
+| recommendations for IC2027 | 13 |
+| perspective to the next TRL, follow-up | 14 |
+
+## Opening (optional, 15 s)
+
+> "What if the fault is not where our model puts it? In most of our models we cannot even ask — the fault is frozen
+> into the grid."
+
+## Slide by slide
+
+| # | Slide | Clicks | Say | Hand-over to the next |
+|---|---|---|---|---|
+| 01 | Cover | – | We set out to make the fault something the data can move: position, dip, throw. | "Here is the idea." |
+| 02 | Proposed and done | 5 | Input = parameters ⇄ geometric object (line → plane → offset); operator = the libraries; output = grid and fault files; the loop = data assimilation. Last click: D1 and D3 done, D2 on synthetic cases, report → guide, no real field yet. | "Why did it need doing?" |
+| 03 | Project tasks | 3 | The synthetic CO₂ model; 200 prior faults = the uncertainty; four tasks. | "Why a library?" |
+| 04 | Why a library | 3 | Many members × iterations × own fault ⇒ no hand work; what fails; four guarantees. | "So we built two." |
+| 05 | How we built it | 3 | Two libraries + the guide; built to be used; OPM Flow builds exactly our connections. Name the open items. | "What can they do?" |
+| 06 | The toolbox | 5 | Let it run: represent, move, confine, deliver; every card is a worked example in the guide. | "Two close up." |
+| 07 | Staircase, then deform | 6 | *Slow down — the demo.* Fixed grid → staircase jumps (chart swings); deform → the grid follows; 1.47 → 1.06. | "And in 3D." |
+| 08 | A dipping fault in 3D | 5 | Deform, slide 15 m; or set the dip to exactly 60°, slide. The same cells. | "One fault is the easy case." |
+| 09 | Crossing faults | 5 | *The show-off.* One polyline + two lines → fit, tilt, slide → six blocks; let it turn. A computed small-grid case. | "These are the parameters the data will move." |
+| 10 | Data assimilation: CO₂ | – | *Data-assimilation part — to be completed.* | |
+| 11 | Data assimilation: geothermal | – | *To be completed.* | "So, is it promising?" |
+| 12 | Impact and reflections | 3 | Impact and users; TRL 4 libraries / 3 data assimilation / 3 overall; what worked, what was critical — plainly. | "What we would change." |
+| 13 | For IC2027 | 3 | Each thing that slowed us → one change; keep open source and worked examples. | "And for this project, what next?" |
+| 14 | Next steps | 4 | Geology (is the fault alone?) → data (which data find it?) → decisions (what does it change?), carried by the software from TRL 3 to 5; publications and the LUPRA. | – |
+| 15 | Closing | – | "The fault is now a parameter the data can move. Next: fractures, real fields, and users." | Questions. |
+
+## If time is short (≈ 12 min)
+
+Say 04 in one sentence on 03 and skip it; run 06 in two clicks; keep 07, 08, 09 and 12 in full — they carry the result
+and the verdict.
+
+## Hand-over to the data-assimilation part
+
+Out on 09: "these are the parameters the data will move". Back on 12: "so, is it promising?".
+
+## Backups for questions (↓)
+
+02 ↓ the deliverables in detail · 03 ↓ the challenge schematic · 05 ↓ the Flow benchmark · 06 ↓ the workflows at a
+glance and the chooser · 07 ↓ workflows 1 and 3 in full · 08 ↓ tilt (fold check), slide, zone · 09 ↓ graben,
+T-junction, relay ramp · 10 ↓ an example output of the case runs · 14 ↓ the route to TRL 5 in detail.
+
+## Open before 1 December
+
+- Data-assimilation content for 10 and 11.
+- Confirm the authors line on the cover (Eduardo Barros included).
+- Effort and timeline, if the committee should see them.

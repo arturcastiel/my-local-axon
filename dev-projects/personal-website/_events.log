@@ -1,0 +1,17 @@
+2026-11-16T00:00:00Z  phase-new  1-preview
+2026-11-16T20:21:04+01:00 variants-built branch=v2-variants commit=1c945ee package=C:\manipulation\website-variants
+2026-11-16T20:08:30Z commit 28f5418 v2-variants: variant 7 flowmodel (mix 04+06)
+2026-11-16T20:43:47Z commit 7434400 v2-variants: variant 8 composed (pinned scenes), PEBI hero; package 8 cards
+2026-11-16T21:08:36Z commit 09ca564 v2-variants: variant 8 palettes (current/refined/core/seismic/night), P switcher; package updated
+2026-11-16T21:31:34Z commit ad21088 v2-variants: variant 9 composed-plus (3D fracture scene, AI line), themable logo; candidate C:\manipulation\website-candidate-core; package 9 cards
+2026-11-16T22:01:30Z commit d30caa2 v2-variants: composed-plus fracture-network scene (route, pEDFM staircase), compact AI line; package refreshed
+2026-11-16T22:03:23Z preview standalone composed-plus+core at C:\manipulation\website-composed-plus
+2026-11-17T08:31:51Z commit 275966b v2-variants: red palettes, bluer core fluid, AI line, citations stat, hide unreleased projects; icon options sheet C:\manipulation\website-icons
+2026-11-17T08:52:15Z commit 81aacdf v2-variants: 15 logo candidates + icon switcher (I key); sheet C:\manipulation\website-icons; packages refreshed
+2026-11-17T09:01:28Z commit 7a6d7ac v2-variants: Trap AC logo candidates (trap-ac, dark, gas, section); 19 icons; sheet + packages refreshed
+2026-11-17T09:07:51Z commit 7e4afa0 v2-variants: --mesh token, steel-blue mesh in crimson; tag candidate-composed-crimson; C:\manipulation\website-candidate-crimson
+2026-11-17T09:09:31Z candidate-crimson page icon -> trap-ac-gas (pending approval)
+2026-11-17T09:16:21Z commit 68ed1e6 v2-variants: OPM 80+ merged PRs; DARSim -> ADMIRE-Public/darsim; previews refreshed
+2026-11-17T09:27:14Z commit 4d6d5d8 v2-variants: trap-ac-gas default logo + static favicons (crimson); previews refreshed
+2026-11-17T09:33:21Z DEPLOY: backup branches previous-site-2026-10-29 (io 16a8bff, src ff44e20); main 146c92a pushed; gh-pages io e492593 built; live verified
+2026-11-17T09:39Z deploy og-card src=658c5dc io=1aa1560

@@ -1,0 +1,11 @@
+{"type": "seat_responded", "seat": "presentation-designer", "round": 1, "valid_schema": true, "artifact": "round1-presentation-designer.json"}
+{"type": "seat_responded", "seat": "reservoir-simulation-specialist", "round": 1, "valid_schema": true, "artifact": "round1-reservoir-simulation-specialist.json"}
+{"type": "seat_responded", "seat": "project-manager", "round": 1, "valid_schema": true, "artifact": "round1-project-manager.json"}
+{"type": "seat_responded", "seat": "challenger", "round": 1, "valid_schema": true, "artifact": "round1-challenger.json"}
+{"type": "seat_responded", "seat": "presentation-designer", "round": 2, "valid_schema": true, "artifact": "round2-presentation-designer.json"}
+{"type": "seat_responded", "seat": "reservoir-simulation-specialist", "round": 2, "valid_schema": true, "artifact": "round2-reservoir-simulation-specialist.json"}
+{"type": "seat_responded", "seat": "project-manager", "round": 2, "valid_schema": true, "artifact": "round2-project-manager.json"}
+{"type": "seat_responded", "seat": "challenger", "round": 2, "valid_schema": true, "artifact": "round2-challenger.json"}
+{"type": "deliberation_metrics", "round": 1, "metrics": {"winner": "A", "weighted_scores": {"A": 0.7425}, "ranked": ["A"], "aggregate_confidence": 0.7425, "winner_margin": 0.7425, "confidence_spread": 0.11, "order_sensitive": false, "winner_forward": "A", "winner_reversed": "A", "n_distinct_answers": 1, "dissent_rate": 0.0}}
+{"type": "deliberation_metrics", "round": 2, "metrics": {"winner": "D", "weighted_scores": {"D": 0.89}, "ranked": ["D"], "aggregate_confidence": 0.89, "winner_margin": 0.89, "confidence_spread": 0.05, "order_sensitive": false, "winner_forward": "D", "winner_reversed": "D", "n_distinct_answers": 1, "dissent_rate": 0.0}}
+{"type": "surface_gate", "ok": true, "reason": "surfaceable"}

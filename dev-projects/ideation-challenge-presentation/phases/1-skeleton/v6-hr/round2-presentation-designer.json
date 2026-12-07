@@ -1,0 +1,26 @@
+{
+  "seat": "presentation-designer",
+  "round": 2,
+  "reason": "As the Senior Presentation Designer, I recommend D in the requested comparison order C, D, B, A. C has an intuitive hypothesis-led arc, but risks making the teaching cases, Norne file check, and separate Flow benchmark seem like one continuous validation. D labels those cases and evidence levels, while giving the audience a project promise, an actual three-sentence summary, a promise-to-artifact map, and a simulator destination before the tour. B's keyword-first spine is more likely to read as a file-format tutorial; A has a sound project-result spine but leaves its executive summary as a description rather than exact copy and budgets five opening minutes. D's storyboard maps assertions to evidence and reused scenes, keeps the DA boundary, and defines owners and fail-closed gates. Under the locked skeleton rubric, I find no remaining criterion-level defect and score D 10/10; this is not visual, rehearsal, audience-comprehension, or simulator validation. The audience and 25-minute slot are planning assumptions, not confirmed facts. There is no measured audience or timing base rate here, so confidence is limited to the written skeleton. The gain is a traceable, honest project-to-evidence narrative; the tradeoff is that the first fault-specific animation is planned at 4:10. My recommendation is advisory only; the weighted-vote council result and implementation approval are not mine to claim.",
+  "answer": "D",
+  "confidence": 0.86,
+  "option_scores": {
+    "A": 6,
+    "B": 6,
+    "C": 7,
+    "D": 9
+  },
+  "quality_scores": {
+    "D": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
+  "remaining_defects": [],
+  "dissent_class": "NONE",
+  "evidence_that_would_change_view": "Disconfirming evidence would include a timed rehearsal showing that the opening delays or obscures the first demonstration, audience testing that cannot distinguish the teaching grid, Norne, and 48-cell Flow cases, or source/deck checks contradicting D's claims or keyword schematic. Any would lower the relevant score and could change my choice. A confirmed audience/slot or a visual review could also change the pacing recommendation; none is available in this skeleton-only review.",
+  "premortem": [
+    "The four opening functions feel like a sequence of agendas: in rehearsal, listeners cannot restate the three summary claims before the first fault demo. Test that transition; simplify the projected map or shorten framing without dropping the ECLIPSE caveat.",
+    "Distinct teaching, Norne, and Flow cases blur into a single validation claim: viewers misidentify which model produced the evidence. Test case recognition at projection size; keep the explicit case labels on each evidence visual.",
+    "Timing or implementation pressure erodes the safeguards: the first demo arrives late, or a pending release/writer/ECLIPSE gate is shown as passed. Rehearse both routes and require owner-backed pass evidence before upgrading any status."
+  ],
+  "advisory_only": true,
+  "human_review_required": true
+}

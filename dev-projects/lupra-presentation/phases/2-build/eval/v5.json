@@ -1,0 +1,597 @@
+{
+ "deck": "LUPRA-FaultGeometry-v5.html",
+ "main_slides": 26,
+ "talk_min": 22.2,
+ "untimed_slides": [],
+ "no_notes": [],
+ "titles_over_2_lines": [],
+ "notes_speak_min": 15.7,
+ "est_min": 23.1,
+ "no_handover": [],
+ "footers_over_1_line": [],
+ "small_text_words": 0,
+ "images_without_alt": 0,
+ "guard_hits": {},
+ "jargon_slides": {
+  "co-why": [
+   "FAULTS"
+  ],
+  "grid3d": [
+   "COORD",
+   "ZCORN",
+   "corner-point"
+  ],
+  "nnc-intro": [
+   "NNC"
+  ],
+  "co-proposed": [
+   "ES-MDA",
+   "corner-point",
+   "forward model"
+  ],
+  "co-tasks": [
+   "ensemble"
+  ],
+  "toolbox": [
+   "COORD",
+   "FAULTS",
+   "ZCORN",
+   "corner-point"
+  ],
+  "co-stair": [
+   "COORD",
+   "FAULTS",
+   "ZCORN"
+  ],
+  "w6": [
+   "COORD",
+   "FAULTS",
+   "ZCORN"
+  ],
+  "w4": [
+   "COORD",
+   "FAULTS",
+   "ZCORN"
+  ],
+  "zone": [
+   "COORD",
+   "FAULTS",
+   "ZCORN"
+  ],
+  "co-fault3d": [
+   "COORD",
+   "FAULTS",
+   "ZCORN"
+  ],
+  "co-cross": [
+   "COORD",
+   "FAULTS",
+   "ZCORN"
+  ],
+  "nnc": [
+   "FAULTS",
+   "transmissibility"
+  ],
+  "lu-co2-cases": [
+   "ES-MDA",
+   "FAULTS"
+  ],
+  "lu-co2-data": [
+   "FAULTS"
+  ],
+  "lu-co2-chart": [
+   "ensemble"
+  ],
+  "lu-geo-q4": [
+   "prior"
+  ],
+  "co-impact": [
+   "ERT",
+   "ES-MDA"
+  ]
+ },
+ "words_total": 3024,
+ "words_max": 225,
+ "slides": [
+  {
+   "id": "co-cover",
+   "stages": 1,
+   "words": 76,
+   "small": 0,
+   "title": "FaultGeometry: moving faults inside fixed simulation grids, so data assimilation can update them",
+   "titleLines": 4,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 30.0,
+   "bookend": true,
+   "notesWords": 54,
+   "handover": true,
+   "jargon": [],
+   "guard": []
+  },
+  {
+   "id": "co-why",
+   "stages": 1,
+   "words": 79,
+   "small": 0,
+   "title": "Wells are often drilled close to faults, and where the fault is, is uncertain.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 30.0,
+   "bookend": false,
+   "notesWords": 63,
+   "handover": true,
+   "jargon": [
+    "FAULTS"
+   ],
+   "guard": []
+  },
+  {
+   "id": "challenge",
+   "stages": 2,
+   "words": 49,
+   "small": 0,
+   "title": "What if the fault is not where our model puts it?",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 30.0,
+   "bookend": false,
+   "notesWords": 52,
+   "handover": true,
+   "jargon": [],
+   "guard": []
+  },
+  {
+   "id": "words",
+   "stages": 4,
+   "words": 50,
+   "small": 0,
+   "title": "Fault words: dip is an angle, throw is a vertical offset.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 60.0,
+   "bookend": false,
+   "notesWords": 71,
+   "handover": true,
+   "jargon": [],
+   "guard": []
+  },
+  {
+   "id": "grid3d",
+   "stages": 4,
+   "words": 105,
+   "small": 0,
+   "title": "A corner-point grid: every corner is a depth on a straight pillar.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 45.0,
+   "bookend": false,
+   "notesWords": 67,
+   "handover": true,
+   "jargon": [
+    "COORD",
+    "ZCORN",
+    "corner-point"
+   ],
+   "guard": []
+  },
+  {
+   "id": "nnc-intro",
+   "stages": 4,
+   "words": 117,
+   "small": 0,
+   "title": "Throw creates new connections across a fault.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 45.0,
+   "bookend": false,
+   "notesWords": 58,
+   "handover": true,
+   "jargon": [
+    "NNC"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-proposed",
+   "stages": 6,
+   "words": 207,
+   "small": 0,
+   "title": "We made the fault an input the data can change:fault geometry parameters in → a new simulation grid out.",
+   "titleLines": 2,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 90.0,
+   "bookend": false,
+   "notesWords": 130,
+   "handover": true,
+   "jargon": [
+    "ES-MDA",
+    "corner-point",
+    "forward model"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-tasks",
+   "stages": 5,
+   "words": 82,
+   "small": 0,
+   "title": "Where is the fault? Data assimilation must try many candidates, and put each one into the grid.",
+   "titleLines": 2,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 60.0,
+   "bookend": false,
+   "notesWords": 83,
+   "handover": true,
+   "jargon": [
+    "ensemble"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-dev",
+   "stages": 2,
+   "words": 103,
+   "small": 0,
+   "title": "Two libraries do the work, and a guide shows how to use them.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 30.0,
+   "bookend": false,
+   "notesWords": 50,
+   "handover": true,
+   "jargon": [],
+   "guard": []
+  },
+  {
+   "id": "toolbox",
+   "stages": 5,
+   "words": 225,
+   "small": 0,
+   "title": "Nine workflows: represent, move, confine — then deliver.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 60.0,
+   "bookend": false,
+   "notesWords": 65,
+   "handover": true,
+   "jargon": [
+    "COORD",
+    "FAULTS",
+    "ZCORN",
+    "corner-point"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-stair",
+   "stages": 6,
+   "words": 105,
+   "small": 0,
+   "title": "A fixed grid makes the fault jump; a grid that follows lets it slide.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 60.0,
+   "bookend": false,
+   "notesWords": 71,
+   "handover": true,
+   "jargon": [
+    "COORD",
+    "FAULTS",
+    "ZCORN"
+   ],
+   "guard": []
+  },
+  {
+   "id": "w6",
+   "stages": 4,
+   "words": 126,
+   "small": 0,
+   "title": "Tilting sets the dip you ask for — without folding a cell.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 45.0,
+   "bookend": false,
+   "notesWords": 66,
+   "handover": true,
+   "jargon": [
+    "COORD",
+    "FAULTS",
+    "ZCORN"
+   ],
+   "guard": []
+  },
+  {
+   "id": "w4",
+   "stages": 4,
+   "words": 95,
+   "small": 0,
+   "title": "Sliding sets the throw — only along the intended fault.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 45.0,
+   "bookend": false,
+   "notesWords": 59,
+   "handover": true,
+   "jargon": [
+    "COORD",
+    "FAULTS",
+    "ZCORN"
+   ],
+   "guard": []
+  },
+  {
+   "id": "zone",
+   "stages": 3,
+   "words": 99,
+   "small": 0,
+   "title": "A zone is its own tool: it decides where a move may act.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 30.0,
+   "bookend": false,
+   "notesWords": 46,
+   "handover": true,
+   "jargon": [
+    "COORD",
+    "FAULTS",
+    "ZCORN"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-fault3d",
+   "stages": 5,
+   "words": 96,
+   "small": 0,
+   "title": "A dipping fault in 3D: deform the grid, set the dip, then slide.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 45.0,
+   "bookend": false,
+   "notesWords": 53,
+   "handover": true,
+   "jargon": [
+    "COORD",
+    "FAULTS",
+    "ZCORN"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-cross",
+   "stages": 5,
+   "words": 104,
+   "small": 0,
+   "title": "Crossing faults: three faults, six blocks — the same tools.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 45.0,
+   "bookend": false,
+   "notesWords": 57,
+   "handover": true,
+   "jargon": [
+    "COORD",
+    "FAULTS",
+    "ZCORN"
+   ],
+   "guard": []
+  },
+  {
+   "id": "nnc",
+   "stages": 4,
+   "words": 169,
+   "small": 0,
+   "title": "We compute the fault connections — and Flow builds exactly those.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 60.0,
+   "bookend": false,
+   "notesWords": 85,
+   "handover": true,
+   "jargon": [
+    "FAULTS",
+    "transmissibility"
+   ],
+   "guard": []
+  },
+  {
+   "id": "lu-co2-cases",
+   "stages": 3,
+   "words": 201,
+   "small": 0,
+   "title": "CO₂ storage: from case to case we change what is updated and what is watched — and see where the fault lands.",
+   "titleLines": 2,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 75.0,
+   "bookend": false,
+   "notesWords": 124,
+   "handover": true,
+   "jargon": [
+    "ES-MDA",
+    "FAULTS"
+   ],
+   "guard": []
+  },
+  {
+   "id": "lu-co2-data",
+   "stages": 4,
+   "words": 150,
+   "small": 0,
+   "title": "Which data? The injector pressure alone leaves the fault uncertain; observing the plume finds it.",
+   "titleLines": 2,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 75.0,
+   "bookend": false,
+   "notesWords": 129,
+   "handover": true,
+   "jargon": [
+    "FAULTS"
+   ],
+   "guard": []
+  },
+  {
+   "id": "lu-co2-chart",
+   "stages": 3,
+   "words": 82,
+   "small": 0,
+   "title": "Uncertain geology hides the fault: its centre comes closer only when the geology is known.",
+   "titleLines": 2,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 60.0,
+   "bookend": false,
+   "notesWords": 112,
+   "handover": true,
+   "jargon": [
+    "ensemble"
+   ],
+   "guard": []
+  },
+  {
+   "id": "lu-geo-setup",
+   "stages": 3,
+   "words": 140,
+   "small": 0,
+   "title": "Geothermal: four wells near one fault — what can a two-week well test tell us about it?",
+   "titleLines": 2,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 75.0,
+   "bookend": false,
+   "notesWords": 124,
+   "handover": true,
+   "jargon": [],
+   "guard": []
+  },
+  {
+   "id": "lu-geo-found",
+   "stages": 2,
+   "words": 131,
+   "small": 0,
+   "title": "The well test finds where the fault is — its distance, strike and sealing — but not its shape.",
+   "titleLines": 2,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 60.0,
+   "bookend": false,
+   "notesWords": 99,
+   "handover": true,
+   "jargon": [],
+   "guard": []
+  },
+  {
+   "id": "lu-geo-q4",
+   "stages": 2,
+   "words": 137,
+   "small": 0,
+   "title": "Sealing and throw compete: fix the sealing, and the throw is found.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 45.0,
+   "bookend": false,
+   "notesWords": 82,
+   "handover": true,
+   "jargon": [
+    "prior"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-impact",
+   "stages": 2,
+   "words": 98,
+   "small": 0,
+   "title": "Where an uncertain fault matters — and who could use this.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 30.0,
+   "bookend": false,
+   "notesWords": 56,
+   "handover": true,
+   "jargon": [
+    "ERT",
+    "ES-MDA"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-next",
+   "stages": 4,
+   "words": 134,
+   "small": 0,
+   "title": "Next: from synthetic cases to real fields.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 75.0,
+   "bookend": false,
+   "notesWords": 115,
+   "handover": true,
+   "jargon": [],
+   "guard": []
+  },
+  {
+   "id": "co-closing",
+   "stages": 1,
+   "words": 64,
+   "small": 0,
+   "title": "The data can identify where the fault is — if the rest of the model is right.",
+   "titleLines": 3,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 30.0,
+   "bookend": true,
+   "notesWords": 65,
+   "handover": false,
+   "jargon": [],
+   "guard": []
+  }
+ ]
+}

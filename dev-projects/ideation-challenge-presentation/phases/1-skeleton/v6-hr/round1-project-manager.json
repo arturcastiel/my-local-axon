@@ -1,0 +1,32 @@
+{
+  "seat": "project-manager",
+  "round": 1,
+  "reason": "Recommend A: it best links the original commitments to delivered artifacts, bounded evidence, and a simulator-facing route while retaining capability-first demonstrations. Relative to C, A makes the delivery audit and simulator contract more legible up front; relative to B, it is less likely to become a keyword tutorial. The gain is a traceable decision story; the cost is a five-minute opening that may delay the first animation. There is no rehearsal or audience-comprehension base rate, so duration and comprehension remain assumptions, not forecasts. Role-lock is advisory only.",
+  "answer": "A",
+  "confidence": 0.78,
+  "option_scores": {
+    "A": 8.5,
+    "B": 6.5,
+    "C": 7.5
+  },
+  "quality_scores": {
+    "A": [0.5, 1, 1, 1, 1, 1, 1, 1, 1, 0.5],
+    "B": [0.5, 1, 1, 1, 1, 1, 0.5, 0.5, 1, 0.5],
+    "C": [0.5, 1, 1, 1, 1, 1, 0.5, 1, 1, 0.5]
+  },
+  "repairs": [
+    "R1, slide 2: identify E1 as the traceable pitch mapping and label the D1/D2/D3 wording a paraphrase, not a quotation; keep the original PPTX relocation gap visible.",
+    "R3/R10, slides 4 and 23: give each promise an artifact, evidence reference, current status, accountable owner or explicitly unassigned owner, and a go/no-go gate; keep D2 reserved and D3 manuscript distinct from extensions.",
+    "R4/R5, slides 5 and 23: keep the deck-copy INCLUDE replacement, keyword placement, OPM 2025.10 execution, and ECLIPSE-pending boundary explicit; do not imply round-trip or format support establishes simulator readiness.",
+    "R8, opening and short route: rehearse the five-minute framing against the 25-minute planning envelope, retain an early live capability animation, and keep the ECLIPSE limitation on the short route."
+  ],
+  "dissent_class": "PREFERENTIAL",
+  "evidence_that_would_change_view": "A timed rehearsal showing A's framing materially delays the first useful animation or overruns the assumed 25-minute Part 1 would favor C's shorter opening. A verified audience profile dominated by simulator keyword experts could favor B. A source/artifact audit showing the promise map or bounded OPM evidence is less traceable than described would lower A's score and could change the vote; confirmed ECLIPSE execution would change the pending-status language, not by itself establish full-field validity.",
+  "premortem": [
+    "The opening consumes its five-minute budget and stakeholders disengage before a capability demo; trigger: rehearsal repeatedly reaches slide 7 late. Mitigate by compressing slides 2–5 while retaining the short-route evidence boundary.",
+    "The OPM benchmark, Norne file checks, and animations are mistaken for one continuous validated case; trigger: reviewers cannot identify which grid/case supports a claim. Mitigate with persistent case labels and separate evidence captions.",
+    "A delivery-status slide is mistaken for authorization or proof of completion; trigger: D2, D3, a writer fix, or ECLIPSE execution has no named owner and gate. Mitigate by marking unknown owners/statuses explicitly and requiring evidence before changing them."
+  ],
+  "advisory_only": true,
+  "human_review_required": true
+}

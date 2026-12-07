@@ -1,0 +1,268 @@
+{
+  "call_id": "2026-11-19T135038Z-evaluate-63b597e5",
+  "mode": "full-audit",
+  "tier": "medium",
+  "protocol": "weighted-vote",
+  "seats": 4,
+  "rounds": 2,
+  "advisory_only": true,
+  "human_review_required": true,
+  "fixture_backend_used": false,
+  "model_overrides_used": false,
+  "concrete_models_independently_verified": false,
+  "surface_gate": {
+    "ok": true,
+    "reason": "surfaceable"
+  },
+  "summary": {
+    "1": {
+      "protocol_metrics": {
+        "winner": "A",
+        "weighted_scores": {
+          "A": 0.7425
+        },
+        "ranked": [
+          "A"
+        ],
+        "aggregate_confidence": 0.7425,
+        "winner_margin": 0.7425,
+        "confidence_spread": 0.11,
+        "order_sensitive": false,
+        "winner_forward": "A",
+        "winner_reversed": "A",
+        "n_distinct_answers": 1,
+        "dissent_rate": 0.0
+      },
+      "option_score_means_out_of_9": {
+        "A": 8.175,
+        "B": 6.925,
+        "C": 7.2
+      },
+      "readiness_out_of_10_by_seat": {
+        "presentation-designer": {
+          "A": 8.0,
+          "B": 7.5,
+          "C": 7.0
+        },
+        "reservoir-simulation-specialist": {
+          "A": 8.5,
+          "B": 8.0,
+          "C": 8.0
+        },
+        "project-manager": {
+          "A": 9.0,
+          "B": 8.0,
+          "C": 8.5
+        },
+        "challenger": {
+          "A": 9.0,
+          "B": 8.0,
+          "C": 7.0
+        }
+      }
+    },
+    "2": {
+      "protocol_metrics": {
+        "winner": "D",
+        "weighted_scores": {
+          "D": 0.89
+        },
+        "ranked": [
+          "D"
+        ],
+        "aggregate_confidence": 0.89,
+        "winner_margin": 0.89,
+        "confidence_spread": 0.05,
+        "order_sensitive": false,
+        "winner_forward": "D",
+        "winner_reversed": "D",
+        "n_distinct_answers": 1,
+        "dissent_rate": 0.0
+      },
+      "option_score_means_out_of_9": {
+        "A": 7.375,
+        "B": 6.75,
+        "C": 7.25,
+        "D": 9.0
+      },
+      "readiness_out_of_10_by_seat": {
+        "presentation-designer": {
+          "D": 10
+        },
+        "reservoir-simulation-specialist": {
+          "D": 10
+        },
+        "project-manager": {
+          "D": 10
+        },
+        "challenger": {
+          "D": 10
+        }
+      }
+    }
+  },
+  "sealed_verdict": {
+    "call_id": "2026-11-19T135038Z-evaluate-63b597e5",
+    "status": "resolved",
+    "protocol": "weighted-vote",
+    "rounds": 2,
+    "tier": "medium",
+    "advisory_only": true,
+    "human_review_required": true,
+    "recommendation": "Recommend candidate D in skeleton-v6-recommended.md for owner approval; do not build v6 until the owner approves. All four final seats score 10/10 on the locked skeleton-readiness rubric, not empirical talk or scientific validation.",
+    "verdict_distribution": [
+      {
+        "seat": "presentation-designer",
+        "profession": "presentation-designer",
+        "model_variant": "harness default; concrete model not exposed",
+        "round": 2,
+        "answer": "D",
+        "confidence": 0.86,
+        "weight": 0.25,
+        "dissent": "NONE",
+        "readiness_out_of_10": 10,
+        "option_scores": {
+          "A": 6,
+          "B": 6,
+          "C": 7,
+          "D": 9
+        }
+      },
+      {
+        "seat": "reservoir-simulation-specialist",
+        "profession": "reservoir-simulation-specialist",
+        "model_variant": "harness default; concrete model not exposed",
+        "round": 2,
+        "answer": "D",
+        "confidence": 0.91,
+        "weight": 0.25,
+        "dissent": "NONE",
+        "readiness_out_of_10": 10,
+        "option_scores": {
+          "A": 7.5,
+          "B": 7,
+          "C": 7.5,
+          "D": 9
+        }
+      },
+      {
+        "seat": "project-manager",
+        "profession": "project-manager",
+        "model_variant": "harness default; concrete model not exposed",
+        "round": 2,
+        "answer": "D",
+        "confidence": 0.9,
+        "weight": 0.25,
+        "dissent": "NONE",
+        "readiness_out_of_10": 10,
+        "option_scores": {
+          "A": 8,
+          "B": 7,
+          "C": 7,
+          "D": 9
+        }
+      },
+      {
+        "seat": "challenger",
+        "profession": "challenger",
+        "model_variant": "harness default; concrete model not exposed",
+        "round": 2,
+        "answer": "D",
+        "confidence": 0.89,
+        "weight": 0.25,
+        "dissent": "NONE",
+        "readiness_out_of_10": 10,
+        "option_scores": {
+          "A": 8,
+          "B": 7,
+          "C": 7.5,
+          "D": 9
+        }
+      }
+    ],
+    "aggregate_confidence": 0.89,
+    "weighted_scores": {
+      "D": 0.89
+    },
+    "deliberation_metrics": {
+      "winner": "D",
+      "weighted_scores": {
+        "D": 0.89
+      },
+      "ranked": [
+        "D"
+      ],
+      "aggregate_confidence": 0.89,
+      "winner_margin": 0.89,
+      "confidence_spread": 0.05,
+      "order_sensitive": false,
+      "winner_forward": "D",
+      "winner_reversed": "D",
+      "n_distinct_answers": 1,
+      "dissent_rate": 0.0
+    },
+    "randomized_order_winner": "D",
+    "declared_arrow_tradeoff": "IIA sacrificed; confidence-weighted score voting",
+    "option_score_means_out_of_9": {
+      "A": 7.375,
+      "B": 6.75,
+      "C": 7.25,
+      "D": 9.0
+    },
+    "dissents": [],
+    "reservations": [
+      {
+        "seat": "presentation-designer",
+        "risks": [
+          "The four opening functions feel like a sequence of agendas: in rehearsal, listeners cannot restate the three summary claims before the first fault demo. Test that transition; simplify the projected map or shorten framing without dropping the ECLIPSE caveat.",
+          "Distinct teaching, Norne, and Flow cases blur into a single validation claim: viewers misidentify which model produced the evidence. Test case recognition at projection size; keep the explicit case labels on each evidence visual.",
+          "Timing or implementation pressure erodes the safeguards: the first demo arrives late, or a pending release/writer/ECLIPSE gate is shown as passed. Rehearse both routes and require owner-backed pass evidence before upgrading any status."
+        ],
+        "disconfirmation": "Disconfirming evidence would include a timed rehearsal showing that the opening delays or obscures the first demonstration, audience testing that cannot distinguish the teaching grid, Norne, and 48-cell Flow cases, or source/deck checks contradicting D's claims or keyword schematic. Any would lower the relevant score and could change my choice. A confirmed audience/slot or a visual review could also change the pacing recommendation; none is available in this skeleton-only review."
+      },
+      {
+        "seat": "reservoir-simulation-specialist",
+        "risks": [
+          "Dense opening/proof builds overrun; rehearse both routes and switch routes rather than remove evidence boundaries.",
+          "Adjacent demonstrations are mistaken for one validated field model; preserve visible case labels, separate Norne/Flow imagery and achieved-geometry annotations.",
+          "A runnable-copy integration retains stale active geometry/fault definitions or promotes the teaching writer workaround to a fix; enforce include/name checks and keep writer/ECLIPSE gates pending."
+        ],
+        "disconfirmation": "A source inconsistency in the demonstrated keyword placement, read-back or benchmark checks would lower R4/R5. A confirmed slot that neither route can satisfy without losing caveats would require revising R8. Rehearsal showing persistent Norne/Flow or achieved/target-geometry confusion would trigger structural simplification. Commercial ECLIPSE outputs could change that pending evidence status, but are not required to pass this honest skeleton."
+      },
+      {
+        "seat": "project-manager",
+        "risks": [
+          "Dense opening and interactive builds consume the buffer; presenters must test both routes and switch routes rather than cut evidence qualifiers.",
+          "Unassigned writer/ECLIPSE owners become implicit commitments; retain pending labels and require owner consent plus reproducible gate evidence before promoting status.",
+          "Teaching-grid, Norne and Flow transitions are implemented without persistent case labels, implying one validated model; enforce figure-level labels and distinct evidence checks during the source/visual audit."
+        ],
+        "disconfirmation": "An owner-checked proposal contradicting the D1/D2/D3 mapping, source/generator evidence contradicting a displayed claim, or timed trials showing that neither route preserves essential proof and the separate DA slot would lower my recommendation. Reproducible source checks and successful route trials would increase confidence, not retroactively imply they are already complete."
+      },
+      {
+        "seat": "challenger",
+        "risks": [
+          "The talk overruns and qualifiers disappear: the provisional slot and compressed short route prove unrealistic. Disconfirm with timed builds and audience checks; if either route fails, shorten content rather than remove evidence boundaries.",
+          "Listeners infer a single validated full-field case: teaching inputs, Norne and the 48-cell Flow model blur despite labels. Disconfirm by asking listeners which model actually ran and whether ECLIPSE ran; retain visible case changes and the no-full-field-flow/no-ECLIPSE-run labels.",
+          "Implementation silently promotes pending claims: the teaching writer workaround becomes 'fixed', tagged-release status is assumed, or DA placeholders acquire inferred results. Require source/release/parser evidence and owner-supplied DA material; unassigned or unpassed gates remain pending."
+        ],
+        "disconfirmation": "A primary-source contradiction of the proposed summary, artifact status or cited simulator_deck wiring would reopen R1/R3/R4/R5 as applicable. A built-storyboard audit showing missing case labels, altered scientific endpoints or unsupported numerical claims would reopen the relevant mapping/evidence criteria. Rehearsal showing neither route preserves comprehension and caveats within its confirmed slot would require a structural pacing revision. Conversely, source inspection and timed comprehension checks would reduce uncertainty; neither can be replaced by council agreement."
+      }
+    ],
+    "independent_provenance_receipt": false,
+    "runtime_note": "Actual host subagents produced all eight persisted ballots. Python was used only for deterministic metrics, sealing, verification and audit persistence. No stub backend or model override; no independent model-diversity or receipt attestation claimed.",
+    "kind": "advisory_verdict"
+  },
+  "inputs_sha256": {
+    "/mnt/c/projects/axon/my-axon/dev-projects/ideation-challenge-presentation/phases/1-skeleton/skeleton-v6-alternatives.md": "bce02aca8fd0036a94ee6e63a7fefa2f3cec85679cd262cd6c856bee977897b4",
+    "/mnt/c/projects/axon/my-axon/dev-projects/ideation-challenge-presentation/phases/1-skeleton/skeleton-v6-recommended.md": "6c19378b63ec95062f954153ec2ec612252fd8ce0d78bfa91240427033496967",
+    "/mnt/c/projects/axon/my-axon/dev-projects/ideation-challenge-presentation/phases/1-skeleton/v6-hr/round2-brief.md": "f7fd58203234bd026f6ba0cf02fb267c34c2aca279d0882c36785e4ac271423c",
+    "/mnt/c/projects/axon/my-axon/dev-projects/ideation-challenge-presentation/phases/1-skeleton/v6-hr/round1-challenger.json": "098f5b4b27d69011f7b74a617d1b4ecf1f15b16754690be5909f6b0f431d5024",
+    "/mnt/c/projects/axon/my-axon/dev-projects/ideation-challenge-presentation/phases/1-skeleton/v6-hr/round1-presentation-designer.json": "fb5fbd4493733c1fd125d45623522403a92173312b0c9ccec299eb0bf5c7e881",
+    "/mnt/c/projects/axon/my-axon/dev-projects/ideation-challenge-presentation/phases/1-skeleton/v6-hr/round1-project-manager.json": "a8e55d81e7c555fe9f8430d66181e261933b11993e3d0deeb27e209c9b5dd907",
+    "/mnt/c/projects/axon/my-axon/dev-projects/ideation-challenge-presentation/phases/1-skeleton/v6-hr/round1-reservoir-simulation-specialist.json": "c220505ac1191dffdd4c2e8de746e2054d3599c575056be682612d3c36e76407",
+    "/mnt/c/projects/axon/my-axon/dev-projects/ideation-challenge-presentation/phases/1-skeleton/v6-hr/round2-challenger.json": "12d10285adf5b89d7521e13a05ff895d86c756ea3c0db1a57a1394ad303f5082",
+    "/mnt/c/projects/axon/my-axon/dev-projects/ideation-challenge-presentation/phases/1-skeleton/v6-hr/round2-presentation-designer.json": "26ad0014ef5bd11c763fe9a6852a950430cf7433d67da38f87a9ad34ec1c158d",
+    "/mnt/c/projects/axon/my-axon/dev-projects/ideation-challenge-presentation/phases/1-skeleton/v6-hr/round2-project-manager.json": "9167fd9483800442c68d73df9ec21ff854bb96e96936dc66057c18de66bfaf70",
+    "/mnt/c/projects/axon/my-axon/dev-projects/ideation-challenge-presentation/phases/1-skeleton/v6-hr/round2-reservoir-simulation-specialist.json": "7805c4588ecd63078d0f86ab44bcd2b2928e0275bcc620a16957ad9c35a2143f"
+  }
+}

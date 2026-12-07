@@ -29,3 +29,6 @@ created:        2026-10-28
 - STILL OPEN (documented, not fixed): k-direction faults; skew-pillar volume drift (by design);
   sj_min ~2e-4 without barrier polish; surface_top_trace untested for faults curving > ~180°;
   user must set FAULT_PROJECTIONS_TOKEN.
+- → 5-dip (2026-11-05): fault dip angle added as top priority; K-range/blind faults (k-direction
+  Z-only faults now rejected clearly), sj_min (polish="auto") and the >180° trace are fixed
+  there (uncommitted, feat/fault-dip).

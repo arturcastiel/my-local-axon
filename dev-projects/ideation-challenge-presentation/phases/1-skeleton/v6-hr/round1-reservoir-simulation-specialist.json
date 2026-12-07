@@ -1,0 +1,32 @@
+{
+  "seat": "reservoir-simulation-specialist",
+  "round": 1,
+  "reason": "Independent comparison in the requested B, C, A order; I did not consult other ballots. Recommend A: its early proposal decision point, three-part summary, delivery map, and simulator path best answer the brief while retaining unchanged-mesh then geometry-changing demonstrations and a reserved DA handoff. Its gain is a traceable project-to-model story; its cost is a five-minute opening that delays the first animation. Confidence is limited by the absence of rehearsal or audience-comprehension data: these are skeleton-readiness judgments, not base-rate evidence about what mixed audiences understand, and neither score predicts scientific validity. The OPM Flow 2025.10 result is a bounded 48-active-cell run with independent contact-area and transmissibility checks; geometric contact, deck/file compatibility, OPM execution, and an ECLIPSE execution are distinct evidence levels. ECLIPSE remains unrun. A has material gaps on explicit proposal-source/paraphrase labeling, exact keyword/include placement (and ambiguous EDIT wording), and slide-level owners/checks; do not call it 10/10. SUBSTANTIVE denotes these unresolved objections to the recommendation, not a claim about unseen panel consensus.",
+  "answer": "A",
+  "confidence": 0.74,
+  "option_scores": {
+    "A": 8.2,
+    "B": 7.1,
+    "C": 7.8
+  },
+  "quality_scores": {
+    "A": [0.5, 1, 1, 0.5, 1, 1, 1, 1, 1, 0.5],
+    "B": [0.5, 1, 0.5, 0.5, 1, 1, 1, 1, 1, 0.5],
+    "C": [0.5, 1, 0.5, 0.5, 1, 1, 1, 1, 1, 0.5]
+  },
+  "repairs": [
+    "R1, slide 2: label the proposal wording as a paraphrase, identify the traceable mapping/source, and distinguish the original simulation decision point from a verbatim quotation.",
+    "R4/R5, slides 5 and 23: remove or define the ambiguous “RUNSPEC/GRID/EDIT wiring.” Show COORD and ZCORN in the grid include, named face records in a separate FAULTS include, FAULTDIM in RUNSPEC, and MULTFLT as a connection-transmissibility multiplier; state that this benchmark has no explicit NNC/EDITNNC input. Label format compatibility, read-back, bounded OPM execution, and pending ECLIPSE execution separately.",
+    "R5, slide 22: annotate expected geometric cell pairs and contact areas, independently calculated T, and simulator-reported connections/T as separate checks; retain the bounded model/version and do not imply Norne is a flow validation.",
+    "R8/R10, slides 3–5 and 20–24: rehearse the opening against the 25-minute planning assumption and preserve a short route that reaches the first capability demo promptly; add an explicit slide-to-evidence/check map with named owners, open decisions, and fail-closed claim gates."
+  ],
+  "dissent_class": "SUBSTANTIVE",
+  "evidence_that_would_change_view": "A timed rehearsal showing the four framing slides consistently consume the demonstration window, or audience testing showing C communicates the proposal/status and separate-case handoffs materially better, would move my recommendation to C. A reproducible ECLIPSE 100 comparison that fails the stated pair/T/balance checks would lower R5 and invalidate any stronger simulator claim; a passing run would close that specific execution gap but would not validate other grids or the full-field Norne model.",
+  "premortem": [
+    "Mixed stakeholders hear “ECLIPSE-format” or see deck files and infer an ECLIPSE run; the pending status and lack of an actual commercial run are overlooked.",
+    "Viewers treat the teaching animations, Norne file checks, and separate 48-cell Flow benchmark as one continuous case, or mistake matching contact counts for independently verified transmissibility.",
+    "The opening and technical contract overrun the planned slot, pushing out capability demos or making the reserved DA frames look like delivered Part 1 results."
+  ],
+  "advisory_only": true,
+  "human_review_required": true
+}

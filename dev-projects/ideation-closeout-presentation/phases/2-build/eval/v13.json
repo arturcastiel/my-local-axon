@@ -1,0 +1,358 @@
+{
+ "deck": "Ideation-Closeout-v13.html",
+ "main_slides": 15,
+ "talk_min": 15.8,
+ "untimed_slides": [],
+ "no_notes": [],
+ "titles_over_2_lines": [],
+ "notes_speak_min": 11.7,
+ "est_min": 16.0,
+ "no_handover": [],
+ "footers_over_1_line": [],
+ "small_text_words": 0,
+ "images_without_alt": 0,
+ "guard_hits": {},
+ "jargon_slides": {
+  "co-why": [
+   "FAULTS"
+  ],
+  "co-proposed": [
+   "ES-MDA"
+  ],
+  "co-dev": [
+   "transmissibility"
+  ],
+  "toolbox": [
+   "COORD",
+   "FAULTS",
+   "ZCORN",
+   "corner-point"
+  ],
+  "co-stair": [
+   "COORD",
+   "FAULTS",
+   "ZCORN"
+  ],
+  "co-fault3d": [
+   "COORD",
+   "FAULTS",
+   "ZCORN"
+  ],
+  "co-cross": [
+   "COORD",
+   "FAULTS",
+   "ZCORN"
+  ],
+  "co-da-test": [
+   "ERT",
+   "ES-MDA",
+   "forward model"
+  ],
+  "co-da-found": [
+   "FAULTS",
+   "ensemble",
+   "posterior"
+  ],
+  "co-impact": [
+   "ERT",
+   "ES-MDA",
+   "forward model",
+   "prior"
+  ]
+ },
+ "words_total": 1894,
+ "words_max": 268,
+ "slides": [
+  {
+   "id": "co-cover",
+   "stages": 1,
+   "words": 74,
+   "small": 0,
+   "title": "FaultGeometry: moving faults inside fixed simulation grids, so data assimilation can update them",
+   "titleLines": 4,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 30.0,
+   "bookend": true,
+   "notesWords": 60,
+   "handover": true,
+   "jargon": [],
+   "guard": []
+  },
+  {
+   "id": "co-why",
+   "stages": 1,
+   "words": 77,
+   "small": 0,
+   "title": "Wells are often drilled close to faults, and where the fault is, is uncertain.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 30.0,
+   "bookend": false,
+   "notesWords": 68,
+   "handover": true,
+   "jargon": [
+    "FAULTS"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-proposed",
+   "stages": 5,
+   "words": 211,
+   "small": 0,
+   "title": "We proposed to make the fault an input the data can change: parameters in, a new simulation grid out.",
+   "titleLines": 2,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 90.0,
+   "bookend": false,
+   "notesWords": 136,
+   "handover": true,
+   "jargon": [
+    "ES-MDA"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-tasks",
+   "stages": 5,
+   "words": 86,
+   "small": 0,
+   "title": "Where is the fault? Data assimilation must try many candidates, and put each one into the grid.",
+   "titleLines": 2,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 105.0,
+   "bookend": false,
+   "notesWords": 173,
+   "handover": true,
+   "jargon": [],
+   "guard": []
+  },
+  {
+   "id": "co-dev",
+   "stages": 3,
+   "words": 160,
+   "small": 0,
+   "title": "Two open libraries do the work, a guide shows how to use them, and OPM Flow confirms the result.",
+   "titleLines": 2,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 45.0,
+   "bookend": false,
+   "notesWords": 71,
+   "handover": true,
+   "jargon": [
+    "transmissibility"
+   ],
+   "guard": []
+  },
+  {
+   "id": "toolbox",
+   "stages": 5,
+   "words": 223,
+   "small": 0,
+   "title": "Nine workflows: represent, move, confine — then deliver.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 60.0,
+   "bookend": false,
+   "notesWords": 74,
+   "handover": true,
+   "jargon": [
+    "COORD",
+    "FAULTS",
+    "ZCORN",
+    "corner-point"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-stair",
+   "stages": 6,
+   "words": 103,
+   "small": 0,
+   "title": "A fixed grid makes the fault jump; a grid that follows lets it slide.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 75.0,
+   "bookend": false,
+   "notesWords": 93,
+   "handover": true,
+   "jargon": [
+    "COORD",
+    "FAULTS",
+    "ZCORN"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-fault3d",
+   "stages": 5,
+   "words": 94,
+   "small": 0,
+   "title": "A dipping fault in 3D: deform the grid, set the dip, then slide.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 60.0,
+   "bookend": false,
+   "notesWords": 91,
+   "handover": true,
+   "jargon": [
+    "COORD",
+    "FAULTS",
+    "ZCORN"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-cross",
+   "stages": 5,
+   "words": 102,
+   "small": 0,
+   "title": "Crossing faults: three faults, six blocks — the same tools.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 75.0,
+   "bookend": false,
+   "notesWords": 102,
+   "handover": true,
+   "jargon": [
+    "COORD",
+    "FAULTS",
+    "ZCORN"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-da-test",
+   "stages": 2,
+   "words": 149,
+   "small": 0,
+   "title": "Can the data identify the fault? We tested it on two synthetic models, each with a known fault.",
+   "titleLines": 2,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 75.0,
+   "bookend": false,
+   "notesWords": 137,
+   "handover": true,
+   "jargon": [
+    "ERT",
+    "ES-MDA",
+    "forward model"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-da-found",
+   "stages": 5,
+   "words": 115,
+   "small": 0,
+   "title": "The data find where the fault is and how much it seals; uncertain geology hides it.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 105.0,
+   "bookend": false,
+   "notesWords": 204,
+   "handover": true,
+   "jargon": [
+    "FAULTS",
+    "ensemble",
+    "posterior"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-impact",
+   "stages": 3,
+   "words": 268,
+   "small": 0,
+   "title": "Promising: the libraries are ready for wider use (TRL 4); their use in data assimilation is a proof of concept (TRL 3).",
+   "titleLines": 2,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 60.0,
+   "bookend": false,
+   "notesWords": 100,
+   "handover": true,
+   "jargon": [
+    "ERT",
+    "ES-MDA",
+    "forward model",
+    "prior"
+   ],
+   "guard": []
+  },
+  {
+   "id": "co-ic2027",
+   "stages": 1,
+   "words": 51,
+   "small": 0,
+   "title": "Looking back, and our advice for the Ideation Challenge 2027.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 30.0,
+   "bookend": false,
+   "notesWords": 39,
+   "handover": true,
+   "jargon": [],
+   "guard": []
+  },
+  {
+   "id": "co-next",
+   "stages": 4,
+   "words": 133,
+   "small": 0,
+   "title": "Next: from a synthetic proof of concept to real fields — the route to TRL 5.",
+   "titleLines": 1,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 90.0,
+   "bookend": false,
+   "notesWords": 148,
+   "handover": true,
+   "jargon": [],
+   "guard": []
+  },
+  {
+   "id": "co-closing",
+   "stages": 1,
+   "words": 48,
+   "small": 0,
+   "title": "The data can identify where the fault is.",
+   "titleLines": 2,
+   "footLines": 1,
+   "noAlt": 0,
+   "hasNotes": true,
+   "notesSec": 15.0,
+   "bookend": true,
+   "notesWords": 27,
+   "handover": false,
+   "jargon": [],
+   "guard": []
+  }
+ ]
+}

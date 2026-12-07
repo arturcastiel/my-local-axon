@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ideation Challenge · v10.1 storyboard — story vs slide (review-hardened)</title>
+<style>
+  :root{
+    --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --bg:#f6f7f9; --card:#fff;
+    --a1:#3b5b92; --a2:#2e7d6b; --a3:#a5642a; --a4:#7a4a8c;
+    --q:#b03a2e; --p:#2e7d6b; --s:#3b5b92;
+    --pos:#31a354; --dip:#6a51a3; --thr:#c0182c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{padding:28px 36px 18px;background:#fff;border-bottom:1px solid var(--line)}
+  h1{margin:0 0 4px;font-size:22px}
+  .sub{color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  .box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .box h3{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .big{font-size:17px;font-weight:600}
+  .thesis{font-size:19px;font-weight:650}
+  .tdot{display:inline-block;width:20px;height:20px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:20px;margin-right:6px}
+  .tq{background:var(--q)} .tp{background:var(--p)} .ts{background:var(--s)} .off{background:#e3e6ec;color:#a9b0bd}
+  .pc{display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-size:11.5px;font-weight:600;margin-right:4px}
+  .pos{background:var(--pos)} .dip{background:var(--dip)} .thr{background:var(--thr)}
+  main{padding:20px 36px 60px}
+  h2{font-size:16px;margin:30px 0 10px}
+  .timeline{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+  .timeline div{color:#fff;font-size:12px;padding:0 8px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+  .buffer{background:repeating-linear-gradient(45deg,#e9ecf1,#e9ecf1 6px,#f4f6f9 6px,#f4f6f9 12px)!important;color:var(--muted)!important}
+  .strip{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{width:118px;min-height:80px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--a1);border-radius:6px;padding:6px 7px;font-size:11px;text-decoration:none;color:inherit;position:relative}
+  .chip b{display:block;font-size:12px}
+  .chip .r{color:var(--muted);text-transform:uppercase;font-size:9.5px;letter-spacing:.05em}
+  .chip.beat{background:#fbf8ec}
+  .chip.res{background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f3f4f7 6px,#f3f4f7 12px)}
+  .chip .nw{position:absolute;top:4px;right:5px;font-size:9px;color:#b03a2e;font-weight:700}
+  .act{margin-top:30px;padding:8px 14px;border-radius:6px;color:#fff;font-weight:600}
+  .act span{font-weight:400;opacity:.9;margin-left:8px}
+  .row{display:grid;grid-template-columns:96px 1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px;overflow:hidden}
+  .row.beat{background:#fbf8ec}
+  .meta{padding:12px 8px;border-right:1px solid var(--line);text-align:center}
+  .num{font-size:24px;font-weight:700}
+  .cue{font-size:11px;color:var(--muted)}
+  .role{margin-top:6px;font-size:10px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+  .th{margin-top:8px}
+  .th .tdot{width:16px;height:16px;line-height:16px;font-size:9px;margin:1px}
+  .col{padding:12px 16px}
+  .col + .col{border-left:1px dashed var(--line)}
+  .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:8px}
+  .lbl:first-child{margin-top:0}
+  .hl{font-size:15.5px;font-weight:650;margin:2px 0 4px}
+  .say{font-style:italic;color:#2c3445}
+  .next{color:var(--muted)}
+  ol.st{margin:4px 0 0;padding-left:20px}
+  ol.st li{margin:3px 0}
+  .g{display:inline-block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-radius:3px;padding:0 4px;margin-right:5px;vertical-align:1px}
+  .g-in{background:#e8eef9;color:#3b5b92} .g-op{background:#efe9f7;color:#6a51a3} .g-res{background:#fff1d6;color:#8a5a00}
+  .src{display:inline-block;font-size:11px;background:#eef1f6;border-radius:4px;padding:1px 6px;margin:2px 6px 0 0;color:#44506a}
+  .cb{display:inline-block;font-size:11px;background:#fff4d6;border:1px solid #f0dc9c;border-radius:4px;padding:1px 6px;margin:2px 6px 0 0;color:#6b5510}
+  .vis{display:inline-block;font-size:11px;background:#e9f6ee;border:1px solid #bfe3cb;border-radius:4px;padding:1px 6px;margin:2px 6px 0 0;color:#1f6a3a}
+  .foot{grid-column:2 / 4;border-top:1px solid var(--line);padding:7px 16px;font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .foot .c{color:#7a3b2e}
+  .foot .n{color:#44506a}
+  .chg{grid-column:1 / 4;border-top:1px solid #f1d3cd;background:#fff6f4;padding:6px 16px;font-size:12px;color:#8a2f22}
+  table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);font-size:13px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#f0f2f6;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .matrix td,.matrix th{text-align:center}
+  .matrix td:first-child,.matrix th:first-child{text-align:left}
+  .no{color:#a9b0bd}
+  .note{color:var(--muted);font-size:12px}
+  @media print{.row,.chip{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>v10.1 storyboard — what the story wants vs. what the slide shows</h1>
+  <div class="sub">Ideation Challenge · Updating Fault Position Using Data Assimilation Techniques for Geo Energy Applications ·
+    skeleton only, 2026-11-24 · supersedes v10 (kept unchanged) · includes all 13 independent-review findings · v9 remains the built deck</div>
+
+  <div class="grid2">
+    <div class="box"><h3>Thesis (cover)</h3><div class="thesis">Data can only move a fault that the model lets move.</div>
+      <div style="margin-top:6px">Part 1 builds that ability and tests it. Part 2 (Sławomir) uses it to update the fault from data.</div></div>
+    <div class="box"><h3>The frame</h3>
+      <div>Asked (slide 2): <span class="big">What if the fault is not where our model puts it?</span></div>
+      <div style="margin-top:6px">Answered by Part 1 (slide 24), <i>before</i> the handoff: <span class="big">Now we can move the fault — and test the resulting model.</span></div>
+      <div style="margin-top:6px">Handed on (slide 25): <span class="big">Which values fit the data?</span></div></div>
+  </div>
+
+  <div class="grid3">
+    <div class="box"><h3><span class="tdot tq">Q</span>Thread 1 · The question</h3>Asked on slide 2 and re-asked by the beat slides (9, 12, 17, 21). Part 1 answers it on slide 24; Part 2 inherits "which values?"</div>
+    <div class="box"><h3><span class="tdot tp">P</span>Thread 2 · Three parameters</h3>
+      <span class="pc pos">Position</span><span class="pc dip">Dip</span><span class="pc thr">Throw</span> — one colour each, the same on every slide.
+      Seeded on the cover, proposed on slide 7, shown one at a time (13–15), combined (18–20), then handed to Part 2 (25).</div>
+    <div class="box"><h3><span class="tdot ts">S</span>Thread 3 · The spine</h3>Apply → Export → Simulate → Check. Introduced on slide 8 as "separate test cases", shown as a progress strip on every Part 1 slide, and ticked on slide 24.</div>
+  </div>
+</header>
+
+<main>
+  <h2>Time budget · Part 1 (provisional 25-minute envelope)</h2>
+  <div class="timeline">
+    <div style="flex:365;background:var(--a1)">I · Why it is hard · 6:05</div>
+    <div style="flex:530;background:var(--a2)">II · Apply: the three parameters · 8:50</div>
+    <div style="flex:240;background:var(--a3)">III · Export, simulate, check · 4:00</div>
+    <div style="flex:20;background:var(--a4)"></div>
+    <div style="flex:345" class="buffer">buffer 5:45</div>
+  </div>
+  <div class="note" style="margin-top:4px">Part 1 planned at 19:15, including the answer (slide 24) and the handoff (slide 25). Part 2 and the joint closing have a separate budget. V9 planned about 23:00.</div>
+
+  <h2>The whole deck at a glance <span class="note">(click a card to jump · <b style="color:#b03a2e">●</b> = changed since v10)</span></h2>
+  <div class="strip" id="strip"></div>
+
+  <h2>How every demo slide works (Act II and the proofs)</h2>
+  <div class="grid3" style="margin-top:0">
+    <div class="box"><h3>Reveal order (a grammar, not printed headings)</h3>
+      <span class="g g-in">input</span>what we give → <span class="g g-op">operation</span>what moves → <span class="g g-res">result</span>the single number that proves the headline. <b>The number lands last.</b></div>
+    <div class="box"><h3>Fixed visual cues</h3>The spine strip (where we are) · a 3-icon strip <b>pillars · depths · faces</b>, lit when changed · a model badge: <i>Teaching grid</i> · <i>Benchmark model</i> · <i>File-workflow case</i>.</div>
+    <div class="box"><h3>One result per slide</h3>Other numbers (pillar counts, maxima, volume changes) go into the notes for questions. Headlines on result slides state the result; frame slides keep their question.</div>
+  </div>
+
+  <div id="rows"></div>
+
+  <h2>Recap shown once (slide 17) · "Capabilities demonstrated in these examples"</h2>
+  <table class="matrix">
+    <tr><th></th><th><span class="pc pos">Change position</span></th><th><span class="pc dip">Change dip</span></th><th><span class="pc thr">Apply throw</span></th></tr>
+    <tr><td><b>Fixed grid</b> — no corner moves</td><td>Faces follow the trace (staircase)</td><td>Faces at every depth (staircase)</td><td class="no">— needs corner depths to move</td></tr>
+    <tr><td><b>Moving grid</b> — same cells, corners move</td><td>Fit the pillars to the trace</td><td>Tilt the pillars to an angle</td><td>Move corner depths along the pillars</td></tr>
+  </table>
+  <p class="note">Bounded to the shown examples; not a general guarantee. Only this one recap: the spine and the parameter colours handle orientation everywhere else.</p>
+
+  <h2>Setups and payoffs (what the audience is asked to remember)</h2>
+  <table>
+    <tr><th>Set up</th><th>Paid off</th><th>Case boundary said aloud</th></tr>
+    <tr><td>1 · thesis: <i>data can only move a fault the model lets move</i></td><td>24 · now we can move it and test it → 25 · which values fit the data?</td><td>—</td></tr>
+    <tr><td>2 · the question</td><td>24 · Part 1's answer</td><td>—</td></tr>
+    <tr><td>5 · 6 cross-layer contacts at 5 m (benchmark)</td><td>23 · Flow finds the same 6; at 15 m, 10 / 10 pairs match</td><td>"Back to the same benchmark."</td></tr>
+    <tr><td>6 · we change only the grid and fault input</td><td>22 · new files; the original deck is only read</td><td>—</td></tr>
+    <tr><td>7 · D1 / D2 / D3</td><td>24 · delivered libraries and status · 25 · D2 is Part 2</td><td>—</td></tr>
+    <tr><td>8 · the four steps</td><td>24 · four ticks, "in the tested cases"</td><td>"Separate test cases."</td></tr>
+    <tr><td>10 · fault-face length / trace length = 1.47</td><td>13 · 1.06 after fitting</td><td>"Same trace."</td></tr>
+    <tr><td>11 · a staircase cannot slide</td><td>18 · align the pillars first, then slide</td><td>—</td></tr>
+    <tr><td>14 · Dip 60° on a named fault</td><td>22 · prescribed 60°, read back 60.0°</td><td>"Another test case, the same instruction."</td></tr>
+  </table>
+
+  <h2>Appendix (after Part 2) · and the questions each one answers</h2>
+  <table>
+    <tr><th>ID</th><th>Reuses</th><th>Holds</th><th>Likely question it answers</th></tr>
+    <tr><td>A1</td><td>v9 S32</td><td>T-junction</td><td>"What if one fault ends on another?"</td></tr>
+    <tr><td>A2</td><td>v9 S33</td><td>Relay ramp</td><td>"What about faults that end inside the grid?"</td></tr>
+    <tr><td>A3</td><td>v9 S34</td><td>3D slide limits and refusals</td><td>"Can any fault surface slide? What about flat faults?"</td></tr>
+    <tr><td>A4</td><td>v9 S35</td><td>Nine documented workflows</td><td>"What exactly was delivered?"</td></tr>
+    <tr><td>A5</td><td>v9 S36</td><td>File interface</td><td>"What files come out, and how do I include them?"</td></tr>
+    <tr><td>A6</td><td>v9 S37</td><td>Benchmark detail and rate table</td><td>"How was the simulator comparison done? What about sealed faults?"</td></tr>
+    <tr><td><b>A7</b></td><td>new</td><td>The calls behind each slide (replaces all on-slide code)</td><td>"Which function did that?"</td></tr>
+    <tr><td>—</td><td>notes</td><td>Volume changes (≤ 21.65 % tilt, ≤ 2.05 % fit route), pillar counts</td><td>"Do cell volumes change?"</td></tr>
+    <tr><td>—</td><td>slide 24</td><td>ECLIPSE untested</td><td>"Does it run in ECLIPSE?" — answer honestly: not yet tested.</td></tr>
+  </table>
+
+  <h2>What changed from v10 (independent review, 13 findings — all adopted)</h2>
+  <table>
+    <tr><th>#</th><th>Problem in v10</th><th>Fix in v10.1</th><th>Slides</th></tr>
+    <tr><td>1</td><td>"The mesh itself has to change" contradicted the fixed-grid route that follows.</td><td>"Moving a line is not enough: the fault's representation in the model must change."</td><td>5</td></tr>
+    <tr><td>2</td><td>Export → simulate hid the runnable-copy step and implied one continuous pipeline.</td><td>"A runnable copy references the new files"; spine tagged "separate test cases"; case badges on every proof.</td><td>8, 22, 23</td></tr>
+    <tr><td>3</td><td>"Set its dip first" equated fitting with prescribing an angle.</td><td>"Align the pillars first" · "Fit: coordinate target / Tilt: prescribed angle" · "achieved geometry may differ".</td><td>14, 18</td></tr>
+    <tr><td>4</td><td>The unresolved writer patch was hidden in the notes while claiming four completed steps.</td><td>"Still open: ECLIPSE run · writer patch · release of dip and zone" stays visible; "demonstrated in the tested cases".</td><td>24</td></tr>
+    <tr><td>5</td><td>Simulator inputs moved to the appendix, reversing the owner's v8 request.</td><td>Back in the main deck as one compact slide that also states our scope.</td><td>6</td></tr>
+    <tr><td>6</td><td>Act II was a catalogue of numbers; the hardest network had the shortest slot.</td><td>One result per slide; graben is the worked network (70 s); crossing is a 25 s visual payoff.</td><td>10–20</td></tr>
+    <tr><td>7</td><td>Part 1's answer came only after Sławomir's talk.</td><td>Answer on slide 24, before the handoff; the joint closing is agreed with him, not prewritten.</td><td>24, 29</td></tr>
+    <tr><td>8</td><td>The zone motivation and the "same cells" claim were overstated.</td><td>"When locality is required, a zone confines the change"; notes: physical inputs and completions still need checking.</td><td>12, 16</td></tr>
+    <tr><td>9</td><td>"Faces open" and "disconnect" invite a hydraulic reading.</td><td>"Offset appears on the intended faces"; "naming a fault does not seal it" visible; caption "can change how wells communicate".</td><td>2, 4, 15, 19</td></tr>
+    <tr><td>10</td><td>A recurring matrix would compete with the spine and the colours.</td><td>Shown once, as a bounded recap on slide 17.</td><td>17</td></tr>
+    <tr><td>11</td><td>The D1–D3 footer was unreadable and the deliverables were invisible.</td><td>Readable D2/D3 line on slide 7; libraries named with plain roles on slide 24.</td><td>7, 24</td></tr>
+    <tr><td>12</td><td>Operation headlines; ambiguous "1.47× longer / error".</td><td>Result headlines on result slides; label "fault-face length / trace length".</td><td>10, 13, 23</td></tr>
+    <tr><td>13</td><td>Callbacks could blur separate cases.</td><td>Each callback says its case boundary aloud (table above).</td><td>22, 23</td></tr>
+  </table>
+  <p class="note">Also added: the cover thesis, one colour per parameter, the reveal grammar and the question → appendix map.</p>
+
+  <h2>Cleaning rules applied to every slide (unchanged from v10)</h2>
+  <table>
+    <tr><th>Removed from slides</th><th>Goes to</th></tr>
+    <tr><td>"Next: …" lines</td><td>Spoken transitions → notes</td></tr>
+    <tr><td>"THE STEPS" code panels</td><td>Appendix A7 + fieldbook; at most one function tag</td></tr>
+    <tr><td>File-change ledger</td><td>3-icon strip: pillars · depths · faces</td></tr>
+    <tr><td>Negative case tags</td><td>Positive model badges</td></tr>
+    <tr><td>Caveats</td><td>Notes — <b>except</b> those marked <span class="vis">stays visible</span> in the rows above</td></tr>
+    <tr><td>Text budget</td><td>≤ 40 words visible at a time, ≤ 60 per slide (v9 ≈ 128) · ≤ 4 stages · one result number</td></tr>
+  </table>
+
+  <h2>Open decisions (asked one at a time after approval)</h2>
+  <table>
+    <tr><th>#</th><th>Decision</th><th>Proposed</th></tr>
+    <tr><td>1</td><td>Proposal paraphrase caveat: has the paraphrase been checked against the original PPTX, so the caveat can leave the slide?</td><td>Move it to the notes once checked</td></tr>
+    <tr><td>2</td><td>"Slip" (v9 cover) or "throw" (deck)?</td><td>Throw everywhere</td></tr>
+    <tr><td>3</td><td>File-change ledger: 3-icon strip, or the full COORD/ZCORN/FAULTS/FLTZONE ledger?</td><td>3-icon strip</td></tr>
+    <tr><td>4</td><td>Code on slides: none, or one function tag?</td><td>One function tag</td></tr>
+    <tr><td>5</td><td>Parameter colours: which three existing palette colours? (The storyboard uses three colours already in deck.css.)</td><td>Not blue or orange; those already mean fitted and staircase</td></tr>
+    <tr><td>6</td><td>Joint closing (slide 29): wording agreed with Sławomir, or no joint slide?</td><td>Agree with him; our side proposes the thesis callback</td></tr>
+  </table>
+  <p class="note">Resolved by the review: the simulator slide stays in the main deck (slide 6). Claims boundary is unchanged: numbers come only from the stored library cases shown in v9; motion between endpoints is illustration; one small benchmark, not a field validation; ECLIPSE untested; Part 2 slots stay empty.</p>
+</main>
+
+<script>
+const ACTS = {
+  1:{name:"Act I · Why it is hard", t:"0:00–6:05", want:"The audience feels the problem, learns just enough model vocabulary to see why it is hard, hears our proposal and gets the route.", c:"var(--a1)"},
+  2:{name:"Act II · Apply: the three parameters", t:"6:05–14:55", want:"Fixed grid: cheap, but a staircase. Moving grid: position, dip and throw, each with one proof number. Then they combine, up to a network.", c:"var(--a2)"},
+  3:{name:"Act III · Export, simulate, check", t:"14:55–18:55", want:"The files and the simulator receive the intended fault, on separate stated test cases. Part 1 answers the opening question, with its limits visible.", c:"var(--a3)"},
+  4:{name:"Act IV · Handoff, Part 2, joint close", t:"18:55–19:15 for us; Part 2 separate", want:"Hand Sławomir the question his part answers. Write nothing for him.", c:"var(--a4)"}
+};
+const S = [
+ {n:1,act:1,role:"Promise + thesis",cue:"0:00–0:15",src:"S1 cover",th:"P",par:"all",chg:"Thesis replaces the v10 tagline; parameter chips in their colours.",
+  q:"What is this about?",
+  want:"Name the topic, state the thesis, and plant the three parameters.",
+  take:"Before data can move a fault, the model must let it move.",
+  say:"Fault positions in our models are uncertain. Data can only move a fault that the model lets move — that is what we built.",
+  next:"Let's start with the problem.",
+  head:"Updating Fault Position Using Data Assimilation Techniques for Geo Energy Applications",
+  st:["Authors · thesis: <b>Data can only move a fault that the model lets move.</b> · chips POSITION · DIP · THROW"],
+  notes:"Fixed or moving grid is introduced later (slides 9, 12).",
+  clean:"UI hints (O / M / drag) → help overlay; the 'fixed or moving grid' chip."},
+ {n:2,act:1,role:"Hook",cue:"0:15–1:15",src:"S2 challenge",th:"Q",chg:"Concrete well-pair schematic; caption avoids 'disconnect'.",
+  q:"Why should I care?",
+  want:"Make the uncertainty matter with one concrete picture.",
+  take:"Fault position is uncertain, and it can change how wells communicate.",
+  say:"Interpretation gives us one fault position; the data may point elsewhere. Move the fault and the wells may communicate differently — different flow paths, different pressure.",
+  next:"Data could tell us where the fault is. But first: how does a fault live inside a model?",
+  head:"What if the fault is not where our model puts it?",
+  st:["A well pair; the fault in two candidate positions","Fault position can change how wells communicate."],
+  vis:"'schematic' tag",
+  notes:"CO₂ storage and geothermal are motivations, not results. A fault between wells does not automatically separate them.",
+  clean:"Challenge paragraph; obstacle and 'make it testable' boxes."},
+ {n:3,act:1,role:"Setup",cue:"1:15–2:05",src:"S5 grid3d",th:"",
+  q:"What does the model look like?",
+  want:"Just enough grid vocabulary to see the obstacle.",
+  take:"Every cell corner is a depth on a straight pillar.",
+  say:"In a corner-point grid, each cell hangs on four straight pillars, and each of its eight corners is a depth on one of them.",
+  next:"Now put a fault into it.",
+  head:"A corner-point grid: every corner is a depth on a straight pillar.",
+  st:["Model badge: Teaching grid · 16 × 8 × 6","One cell on four pillars — label: pillar (COORD)","Eight corners — label: corner depth (ZCORN)"],
+  notes:"153 pillars; pillars stay straight when moved or tilted.",
+  clean:"Explanatory sentences; 'Next:' line."},
+ {n:4,act:1,role:"Setup",cue:"2:05–2:55",src:"S6 fault-input",th:"",chg:"'Naming does not seal' made visible.",
+  q:"Where is the fault in that?",
+  want:"Replace the mental image of a line with what the model stores, and stop the 'named = sealed' misreading early.",
+  take:"The model stores a fault as named cell faces; naming it does not seal it.",
+  say:"The simulator does not know a fault line. It knows cell faces, named in FAULTS. Naming them does not seal them; MULTFLT is a separate multiplier on the transmissibility across them.",
+  next:"And when the layers are offset across those faces …",
+  head:"The model stores a fault as named cell faces, not as a line.",
+  st:["Faces highlighted: 8 in plan × 6 layers","Record: FAULTS 'F1' 8 8 1 8 1 6 'X' /","Naming a fault does not seal it · MULTFLT scales its connection transmissibility"],
+  vis:"'does not seal'",
+  notes:"MULTFLT changes neither geometry nor production by a fixed factor. Not a full runnable deck.",
+  clean:"Long MULTFLT explanation."},
+ {n:5,act:1,role:"Obstacle",cue:"2:55–3:50",src:"S7 nnc-intro",th:"Q",cb:"sets up slide 23",chg:"Punchline no longer says 'the mesh must change'.",
+  q:"Why does its geometry matter?",
+  want:"Land the complication without contradicting Act II: the fault's representation must change, as faces or as geometry.",
+  take:"Offset decides which layers touch; moving a line on a map is not enough.",
+  say:"Offset the layers by 5 m and six cross-layer contacts appear — non-neighbour connections, which Flow generates from the geometry in this benchmark. Moving a line on a map changes none of this: the fault's representation in the model has to change.",
+  next:"And the simulator needs more than this geometry.",
+  head:"Offset decides which layers touch across a fault.",
+  st:["Model badge: Benchmark model · regular contacts between neighbours","5 m throw: 6 cross-layer contacts (NNCs, generated by Flow from the geometry)","Moving a line is not enough: the fault's representation in the model must change."],
+  notes:"No explicit NNC/EDITNNC input here; explicit input elsewhere supplies cell pairs and transmissibility. Not the teaching grid.",
+  clean:"Explicit-NNC syntax; negative case tag."},
+ {n:6,act:1,role:"Scope",cue:"3:50–4:30",src:"S8 simulator-inputs",th:"",chg:"Restored to the main deck, compact (v10 had moved it to the appendix).",
+  q:"What else does a simulation need, and which part is yours?",
+  want:"Keep the owner's simulator foundation in a compact form, and state our scope precisely.",
+  take:"A simulation needs geometry, rock and fluids, an initial state and wells; our tools change the grid and fault input.",
+  say:"A simulation needs four things: geometry, rock and fluid properties, an initial state, and wells with their controls. Our tools work on the first: the grid and the fault input. The others are not changed by our tools, though they may need checking against new geometry.",
+  next:"So here is what we proposed.",
+  head:"The simulator needs more than geometry; we change the grid and fault input.",
+  st:["Four tiles: Geometry · Rock & fluids · Initial state · Wells & schedule","The geometry tile is highlighted: what our tools change"],
+  notes:"Keyword examples (DIMENS, PERMX, PVTW, PRESSURE, COMPDAT, TSTEP …) and the chain connections → fluxes → mass balance → pressures/saturations.",
+  clean:"Keyword lists and solver chain."},
+ {n:7,act:1,role:"Proposal",cue:"4:30–5:20",src:"S3 proposal",th:"P",par:"all",chg:"One idea; readable D2/D3 line instead of a tiny footer; routes moved to the beats.",
+  q:"So what did you propose?",
+  want:"One idea: three parameters. Then place D2 and D3 so the end can pay them off.",
+  take:"We proposed to make fault geometry a model parameter: position, dip, throw.",
+  say:"Our proposal: describe the fault by parameters — where it is, how steep, how far the layers are offset — and let the model follow them. That is deliverable 1, this talk. Updating them from data is deliverable 2, Sławomir's part. Deliverable 3 is the report.",
+  next:"Here is how we test that idea.",
+  head:"We proposed to make fault geometry a model parameter.",
+  st:["Three cards: Position (where) · Dip (how steep) · Throw (how far offset) — D1, this talk","D2: update them from data → Part 2, Sławomir · D3: report"],
+  notes:"Paraphrase of the recorded pitch (open decision 1). Geometry and transmissibility are separate controls.",
+  clean:"Research-question box; route comparison."},
+ {n:8,act:1,role:"Map",cue:"5:20–6:05",src:"S4 summary + S26 handoff",th:"S",cb:"sets up slide 24",chg:"Runnable-copy step restored; 'separate test cases' tag.",
+  q:"How will you show it works?",
+  want:"Give the route and each step's result, and say from the start that the cases are separate.",
+  take:"Apply, export, simulate, check: each with a result, on separate test cases.",
+  say:"We apply the parameters, export new model files and point a runnable copy of the deck at them, run the simulator, and check what it received. We show each step on its own small test case.",
+  next:"Step one, apply. The simplest option first: don't touch the mesh.",
+  head:"Four steps, each with a result.",
+  st:["Apply — position, dip, throw","Export — new files; a runnable copy references them","Simulate — OPM Flow, small benchmark","Check — predicted contacts match"],
+  vis:"'separate test cases' tag",
+  notes:"A workflow map, not an automated pipeline.",
+  clean:"Library names (→ 24); ECLIPSE (→ 24)."},
+ {n:9,act:2,role:"Beat",beat:1,cue:"6:05–6:15",src:"S9 part1",th:"Q S",
+  q:"—",want:"Open the fixed-grid chapter with a question the audience can answer in their heads.",
+  take:"Option 1: keep every corner and change only which faces form the fault.",say:"",next:"",
+  head:"Can we move the fault without moving the mesh?",
+  st:["Keep every corner; change only which faces form the fault."],clean:"Presenter eyebrow."},
+ {n:10,act:2,role:"Demo · fixed grid",cue:"6:15–7:05",src:"S10 w1",th:"P S",par:"pos",cb:"1.47 → paid off on 13",chg:"Result headline; labelled ratio.",
+  q:"Does that work?",
+  want:"Show the cheap route works, and show its cost.",
+  take:"Keeping the mesh is cheap, but the fault becomes a staircase.",
+  say:"The library snaps the trace to cell faces; no corner moves. The cost: the faces are 1.47 times as long as the trace, and that ratio jumps when the trace shifts.",
+  next:"Real faults dip …",
+  head:"Keeping the mesh turns the fault into a staircase.",
+  st:[["in","A map trace on the teaching grid"],["op","Snap it to cell faces — mesh unchanged"],["res","Fault-face length / trace length = 1.47"]],
+  notes:"15 faces; trace 511 m; ±60 m shift: 1.27–1.47.",
+  clean:"Code panel; ledger; extra numbers."},
+ {n:11,act:2,role:"Demo · limit",cue:"7:05–7:50",src:"S11 w2",th:"P S",par:"dip",cb:"sets up 18",
+  q:"What about at depth?",
+  want:"Extend the cheap route to 3D, then expose the limit that motivates moving the mesh.",
+  take:"Faces can follow a dipping fault, but a staircase cannot slide.",
+  say:"A top trace misses the dip. Projected in 3D, faces at every depth follow the plane — fine as a representation. But this staircase cannot be slid.",
+  next:"So what if the staircase is not enough?",
+  head:"A dipping fault needs faces at every depth — and a staircase cannot slide.",
+  st:[["in","A 45° plane"],["op","Project it in 3D: faces at every depth"],["res","The staircase follows the plane; sliding it is refused"]],
+  notes:"48 vertical + 16 flat faces; trace-only route gives 8 per layer.",
+  clean:"Code panel; grid extents."},
+ {n:12,act:2,role:"Beat · turn",beat:1,cue:"7:50–8:00",src:"S12 div-moves",th:"Q",
+  q:"—",want:"Turn from representing the fault to changing the geometry.",
+  take:"Option 2: let the grid follow the fault.",say:"",next:"",
+  head:"What if the staircase is not enough?",
+  st:["Let the grid follow the fault: the same cells, their corners move."],
+  notes:"Cell identities remain; physical inputs and well completions still require checking.",
+  clean:"'Fit position. Set dip. Apply throw.' list."},
+ {n:13,act:2,role:"Parameter 1 · position",cue:"8:00–9:00",src:"S13 w3",th:"P S",par:"pos",cb:"pays off 10",chg:"Result headline.",
+  q:"Can the grid follow the fault's position?",
+  want:"Show the position parameter, and pay off the staircase number.",
+  take:"Fitting the pillars puts the faces on the fault: 1.06 instead of 1.47.",
+  say:"Same trace. Now we move the pillars and keep the depths. The faces are 1.06 times the trace, and stay close to that when the trace shifts.",
+  next:"That fixes position. Now steepness.",
+  head:"Fitting the pillars shortens the staircase: 1.47 → 1.06.",
+  st:[["in","The same trace"],["op","Fit the pillars to it — corner depths unchanged"],["res","Fault-face length / trace length: 1.47 → 1.06"]],
+  notes:"101 pillars, ≤ 28.7 m in plan; ±30 m shift: 0.96–1.06 vs 1.27–1.47. A surface fit tilts pillars approximately; it is not an exact angle.",
+  clean:"Surface-fit stage; code; ledger."},
+ {n:14,act:2,role:"Parameter 2 · dip",cue:"9:00–10:00",src:"S14 w6",th:"P S",par:"dip",cb:"sets up 22",chg:"Fit/tilt distinction kept as one visible tag.",
+  q:"Can we set how steep it is?",
+  want:"Show the dip parameter, and build trust: invalid cells are refused.",
+  take:"Dip is a prescribed angle; a cell that would fold is refused.",
+  say:"Here the input is not coordinates but an angle: 60° on a named fault. The pillars tilt, fading out within 150 m, and the fault reaches 60.0°. If a cell would fold, the call is refused.",
+  next:"Dip sets the slope. Throw offsets the layers.",
+  head:"Tilting the pillars sets the dip — and refuses to fold a cell.",
+  st:[["in","A named fault and an angle: 60°"],["op","Tilt its pillars; the change fades out within 150 m"],["res","Reaches 60.0° · a folding cell is refused (15° refused, 30° passes)"]],
+  vis:"'Fit: coordinate target · Tilt: prescribed angle'",
+  notes:"Volumes change ≤ 21.65 %. Corner depths unchanged.",
+  clean:"Long comparison box; code."},
+ {n:15,act:2,role:"Parameter 3 · throw",cue:"10:00–11:00",src:"S15 w4",th:"P S",par:"thr",chg:"'Offset appears on' replaces 'faces open'.",
+  q:"Can we offset the layers?",
+  want:"Show throw as a geological offset, placed exactly where intended.",
+  take:"Throw is a vertical offset, placed exactly on the intended fault.",
+  say:"The east block moves 20 m down. The offset appears on the eight intended fault faces and nowhere else. A fault that ends inside the grid tapers from 20 m to zero at its tip.",
+  next:"Some edits should stay near the fault. A zone does that.",
+  head:"Throw offsets the layers only along the intended fault.",
+  st:[["in","A vertical fault and a throw of 20 m"],["op","Corner depths move along the pillars"],["res","Offset on the 8 intended faces, nowhere else · a finite fault tapers 20 → 0 m"]],
+  notes:"'Opened' faces are geometric separations, not hydraulic openings. No new cells are created.",
+  clean:"Code; ledger."},
+ {n:16,act:2,role:"Control",cue:"11:00–11:50",src:"S16 w7 + S18 zone-dip",th:"S",cb:"0 outside",chg:"Motivation bounded: 'when locality is required'.",
+  q:"Can I keep a change near the fault?",
+  want:"Show that a change can be confined, when that is what you want.",
+  take:"A zone confines deformation when you need it to.",
+  say:"Sometimes a change should stay near the fault. A zone selects the cells within 100 m; selecting it moves nothing. Tilt without it: 480 of 768 cells move. With it: 192, and nothing outside.",
+  next:"One parameter at a time so far. Real faults need them together.",
+  head:"When locality is required, a zone confines the change.",
+  st:[["in","A zone: 192 cells within 100 m — selecting it moves nothing"],["op","Tilt the fault with and without the zone"],["res","Without: 480 of 768 cells move · with: 192, 0 outside"]],
+  notes:"A zone is a confinement mask, not a fault type. A throw may legitimately move a whole block.",
+  clean:"Stand-alone zone slide; code."},
+ {n:17,act:2,role:"Recap + beat",beat:1,cue:"11:50–12:10",src:"S17 div-combine",th:"Q P",par:"all",chg:"The capability recap appears here, and only here.",
+  q:"—",want:"Consolidate the single-parameter demos in one bounded comparison, then raise the stakes.",
+  take:"Only the moving grid applies throw; now combine the parameters.",
+  say:"So far: the fixed grid represents position and dip with faces; only the moving grid can apply throw. Can the three work together?",next:"",
+  head:"Do the parameters work together?",
+  st:["Recap: 'Capabilities demonstrated in these examples' (table below the rows)","Real faults combine all three — and form networks."],
+  clean:"Appendix pointer."},
+ {n:18,act:2,role:"Composition",cue:"12:10–13:20",src:"S19 w5",th:"P S",par:"dip+thr",cb:"pays off 11",chg:"'Align the pillars first'; fit ≠ tilt; achieved geometry may differ.",
+  q:"Dip and throw together?",
+  want:"Show the parameters compose, and that order matters, without equating fit and tilt.",
+  take:"Align the pillars, then slide; fit and tilt are two different routes.",
+  say:"A 60° fault on vertical pillars cannot be slid — the staircase problem from before. Route A fits the pillars to the plane; route B tilts them to the angle. Then both slide 15 m. The achieved geometries differ, and both run in the simulator.",
+  next:"Now two faults.",
+  head:"To apply throw to a dipping fault, align the pillars first.",
+  st:[["in","A 60° target; vertical pillars"],["op","Route A: fit (coordinate target) · Route B: tilt (prescribed angle) — then slide 15 m"],["res","Both routes slide and run in the simulator"]],
+  vis:"'achieved geometry may differ'",
+  notes:"Volumes ≤ 2.05 % (A) vs ≤ 21.65 % (B); offset on 8 faces. Alternatives, not two required steps.",
+  clean:"Volume numbers; code."},
+ {n:19,act:2,role:"Worked network",cue:"13:20–14:30",src:"S20 wcg",th:"P S",par:"all",chg:"Now the worked example of the network section (70 s).",
+  q:"Does it scale to a network?",
+  want:"Walk one network through all three parameters, slowly.",
+  take:"The three parameters compose into a real structure.",
+  say:"Two traces are the only input. Fit the pillars to both, tilt both faults to 65°, slide them 20 m: the middle block drops, and the offset appears only on the 18 fault faces.",
+  next:"And the same steps on three crossing faults.",
+  head:"Fit, tilt, slide: two faults make a graben.",
+  st:[["in","Two map traces — the only input"],["op","Fit the pillars · tilt both to 65° · slide both 20 m"],["res","The middle block drops 20 m; offset only on the 18 fault faces"]],
+  notes:"89 pillars, ≤ 24 m. Endpoints computed; motion between them illustrates.",
+  clean:"Code; ledger."},
+ {n:20,act:2,role:"Visual payoff",cue:"14:30–14:55",src:"S21 wcx",th:"P",par:"all",chg:"Shortened to a 25 s visual; numbers in the notes.",
+  q:"A harder network?",
+  want:"The 'wow': one look, no lecture.",
+  take:"It scales to crossing faults.",
+  say:"Three crossing faults, the same three steps: six blocks.",
+  next:"The pictures look right. But …",
+  head:"Same controls, six blocks.",
+  st:["Three crossing faults → six blocks (visual only)"],
+  notes:"Dips 70 / 60 / 70°, throws 15 / 10 / 8 m, 99 pillars ≤ 27 m, 36 faces, blocks 0–33 m down; four depths on a crossing pillar. A computed small-grid case, not a guarantee for arbitrary networks.",
+  clean:"All parameter lists."},
+ {n:21,act:3,role:"Beat · turn",beat:1,cue:"14:55–15:05",src:"S22 div-field",th:"Q S",
+  q:"—",want:"Switch from demonstration to evidence.",
+  take:"Pictures are not proof.",say:"",next:"",
+  head:"Did the model receive the fault we intended?",
+  st:["Write · read back · simulate — each shown on its own test case."],
+  clean:"Two-question explanation."},
+ {n:22,act:3,role:"Proof 1 · files",cue:"15:05–16:05",src:"S23 w8",th:"S",cb:"callback to 14 (another case)",chg:"Case boundary said aloud.",
+  q:"Are the files right?",
+  want:"Show the output is real files, the original is safe, and reading back confirms the instruction.",
+  take:"The written files hold the fault we asked for; the original deck is untouched.",
+  say:"Another small test case: a deck with one fault, F1. The library only reads it and writes seven new files; to run them, a copy of the deck points at them. Same instruction as before, Dip 60°: the written file reads back 60.0°. The original is untouched.",
+  next:"The files are right. Does the simulator see the contacts we predicted?",
+  head:"The written files hold the fault we asked for; the original deck is untouched.",
+  st:[["in","Model badge: File-workflow case · a deck with fault F1 (8 faces), only read"],["op","Write 7 new files"],["res","Prescribed 60°, read back 60.0° · original unchanged"]],
+  notes:"Not the Flow benchmark. Not every operation writes every keyword; check dimensions, ordering, ACTNUM, units, MAPAXES. Read-back alone does not establish simulator readiness.",
+  clean:"Per-keyword file list (→ A5); code."},
+ {n:23,act:3,role:"Proof 2 · simulator",cue:"16:05–17:35",src:"S24 nnc",th:"S",cb:"pays off 5",chg:"Scoped headline; explicit return to slide 5.",
+  q:"Does the simulator agree?",
+  want:"The strongest evidence: an independent simulator confirms the predicted contacts.",
+  take:"In this benchmark, the simulator receives exactly the contacts the geometry predicts.",
+  say:"Back to the benchmark from the beginning. At 5 m, Flow finds the six cross-layer contacts we showed you. At 15 m, all ten predicted pairs match — none missing, none extra. The transmissibility error is well under its gate, and the water balance closes.",
+  next:"So, back to our question.",
+  head:"In this benchmark, Flow matches the predicted cross-layer contacts.",
+  st:[["in","Model badge: Benchmark model · 6 × 2 × 4 · an injector and a producer"],["op","At 5 m: the same 6 cross-layer contacts as slide 5"],["res","At 15 m: 10 / 10 predicted pairs match · T error 4.81e-07 (gate 5e-6) · water balance passes"]],
+  notes:"OPM Flow 2025.10. Water-balance residual 3.83e-08. Not a field-model validation. The library does not calculate reservoir transmissibility.",
+  clean:"Residual values; long caveats."},
+ {n:24,act:3,role:"Part 1 answer",cue:"17:35–18:55",src:"S25 delivered + S26",th:"Q P S",par:"all",cb:"pays off 2, 7, 8",chg:"Answers the question before the handoff; writer patch visible; libraries named.",
+  q:"So — what if the fault is not where our model puts it?",
+  want:"Answer the opening question for Part 1, close the spine, name the deliverables in plain words, and keep the open items visible.",
+  take:"We can now move the fault and test the resulting model, within stated limits.",
+  say:"Back to our question. Now we can move the fault — and test the resulting model. All four steps work in the cases we tested, delivered as two libraries and a fieldbook. Still open: an ECLIPSE run, a writer patch, and a release of the dip and zone features.",
+  next:"What we cannot yet say is where the fault should be. That is data assimilation.",
+  head:"Now we can move the fault — and test the resulting model.",
+  st:["The four steps, ticked: demonstrated in the tested cases","Delivered: cpg2unstructured — grid input/output and checks · fault-projections — fault controls · cpg-fault-fieldbook — examples and workflows","Still open: ECLIPSE run · writer patch · release of dip and zone"],
+  vis:"open items and 'in the tested cases'",
+  notes:"D1 demonstrated (Part 1) · D2 Part 2 · D3 draft manuscript v4, not publication. Owners proposed, not accepted.",
+  clean:"Owner names; release tags; method boundaries (→ A3)."},
+ {n:25,act:4,role:"Handoff",cue:"18:55–19:15",src:"S27 part2",th:"Q P",par:"all",
+  q:"Who answers 'where'?",
+  want:"Pose Sławomir's question without answering it.",
+  take:"The fault is now a set of parameters. Which values fit the data?",
+  say:"Over to Sławomir.",next:"Hand over.",
+  head:"Part 2 · Data assimilation",
+  st:["The fault is now a set of parameters. Which values fit the data? · Sławomir Szklarz"],clean:"—"},
+ {n:"26–28",act:4,role:"Sławomir",res:1,cue:"separate budget",src:"S28–S30",th:"",
+  q:"—",want:"His contribution. We write nothing here.",take:"—",say:"",next:"",
+  head:"Reserved for Part 2",st:["Unchanged and empty"],clean:"—"},
+ {n:29,act:4,role:"Joint close · to agree",res:1,cue:"separate budget",src:"S31 closing",th:"Q P S",chg:"No longer Part 1's resolution (that is slide 24); wording to agree with Sławomir.",
+  q:"What is the take-home of the whole project?",
+  want:"A shared ending, written with Sławomir, not prewritten by us.",
+  take:"To agree with Sławomir.",
+  say:"",next:"Questions; appendix on demand.",
+  head:"(to agree with Sławomir)",
+  st:["Our side proposes: the thesis callback 'Data can only move a fault that the model lets move' · authors · fieldbook link","His conclusion is his"],
+  clean:"'Appendix: …' line; UI hints."}
+];
+
+const PAR = {pos:'<span class="pc pos">Position</span>',dip:'<span class="pc dip">Dip</span>',thr:'<span class="pc thr">Throw</span>',
+  "dip+thr":'<span class="pc dip">Dip</span><span class="pc thr">Throw</span>',
+  all:'<span class="pc pos">P</span><span class="pc dip">D</span><span class="pc thr">T</span>'};
+const G = {in:"input",op:"operation",res:"result"};
+const dots = th => ["Q","P","S"].map(k=>`<span class="tdot t${k.toLowerCase()} ${th.split(" ").includes(k)?"":"off"}">${k}</span>`).join("");
+const stage = x => Array.isArray(x) ? `<span class="g g-${x[0]}">${G[x[0]]}</span>${x[1]}` : x;
+
+document.getElementById("strip").innerHTML = S.map(s=>
+  `<a class="chip ${s.beat?"beat":""} ${s.res?"res":""}" style="border-top-color:${ACTS[s.act].c}" href="#s${String(s.n).split("–")[0]}">
+     ${s.chg?'<span class="nw">●</span>':""}<span class="r">${s.n} · ${s.role}</span><b>${s.head}</b></a>`).join("");
+
+let html="", cur=0;
+for (const s of S){
+  if (s.act!==cur){ cur=s.act; const a=ACTS[cur];
+    html+=`<div class="act" style="background:${a.c}">${a.name}<span>${a.t}</span><div style="font-weight:400;font-size:13px;margin-top:2px">What the act must achieve: ${a.want}</div></div>`; }
+  const id=String(s.n).split("–")[0];
+  html+=`<div class="row ${s.beat?"beat":""}" id="s${id}">
+    <div class="meta"><div class="num">${s.n}</div><div class="cue">${s.cue}</div>
+      <div class="role" style="color:${ACTS[s.act].c}">${s.role}</div><div class="th">${dots(s.th)}</div>
+      ${s.par?`<div style="margin-top:6px">${PAR[s.par]}</div>`:""}</div>
+    <div class="col">
+      <div class="lbl">Story · what we want</div><div>${s.want}</div>
+      ${s.q!=="—"?`<div class="lbl">Audience is asking</div><div>${s.q}</div>`:""}
+      <div class="lbl">They should leave with</div><div><b>${s.take}</b></div>
+      ${s.say?`<div class="lbl">What we say</div><div class="say">“${s.say}”</div>`:""}
+      ${s.next?`<div class="lbl">Spoken transition</div><div class="next">→ ${s.next}</div>`:""}
+    </div>
+    <div class="col">
+      <div class="lbl">Slide · what they see</div><div class="hl">${s.head}</div>
+      <div class="lbl">On screen, in reveal order (nothing else is printed)</div>
+      <ol class="st">${s.st.map(x=>`<li>${stage(x)}</li>`).join("")}</ol>
+      <div style="margin-top:8px"><span class="src">reuses v9 ${s.src}</span>${s.cb?`<span class="cb">${s.cb}</span>`:""}${s.vis?`<span class="vis">stays visible: ${s.vis}</span>`:""}</div>
+    </div>
+    <div class="foot"><div class="c"><b>Cleaned off:</b> ${s.clean}</div><div class="n">${s.notes?`<b>Speaker notes keep:</b> ${s.notes}`:""}</div></div>
+    ${s.chg?`<div class="chg"><b>● Changed since v10:</b> ${s.chg}</div>`:""}
+  </div>`;
+}
+document.getElementById("rows").innerHTML = html;
+</script>
+</body>
+</html>

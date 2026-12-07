@@ -1,0 +1,273 @@
+# Implementation Log — Water in the compositional flash (Henry's law + fugacity) for OPM
+
+## SESSION START — 2026-11-25T10:23:11Z
+project:        ph-flash-water
+phase:          1-study
+workflow-step:  build
+branch:         main
+
+## Entries
+
+## 2026-11-25 — project created (code-dev new)
+- Owner: use the PH-Flash deck (v34 and its iterations) as the basis for a new project describing how to add water
+  to the flash — Henry's law, maybe fugacity — study the literature hard, describe every step, answer every
+  question; the basis for the later OPM implementation.
+- Scope confirmed (form): all five deliverables; physics = Henry's law gas solubility, water fugacity in gas/oil,
+  three-phase stability + split, salinity (Setschenow/brine), thermal (water + dissolution enthalpy in P–H flash),
+  comparison with SW-EOS and γ–φ; components CO2, CH4, N2, H2; codebase /home/arturcastiel/projects/ph-flash-water;
+  fresh opm-common clone yes; basis = "the more complete version" → v34 (word count 11,990 vs 11,986/11,965 for
+  v35/v36; v35–v36 only neutralise attribution).
+- Codebase scaffolded (git main, c7be5bc): basis/ (v30–v36 read-only + SHA256SUMS), lit/, method/, proto/, spec/, deck/, ref/.
+- opm-common master cloned read-only: /home/arturcastiel/projects/opm/opm-common-master (30fa09d, 2026-11-25).
+- Literature threads launched (research agents): Henry/φ–H; SW-EOS + γ–φ + E300 GASWAT/CO2STORE; three-phase
+  flash with water; thermal consistency + validation data.
+
+## 2026-11-25 — study material in; 01-study.md written (gate pending)
+- OPM reference studied (opm-common 30fa09d): no water in the compositional flash (`waterCompIdx = -1`,
+  `numMisciblePhases = 2`, PTFlash.hpp:755 "todo: take care of water!"); black-oil water pieces (HenryIapws,
+  Brine_CO2, Brine_H2, H2O IF97). Shadow index: 8 files. Codebase notes: ref/opm-reference.md, ref/basis-v34-outline.md.
+- Four literature reports saved (codebase lit/raw/01–04) + synthesis lit/README.md (commit on main).
+- Verified in code: `HenryIapws.hpp` returns K_D·p_sat (not k_H); Michaelides a00 −9633.6 in Brine.hpp:169 and
+  BrineDynamic.hpp:207 vs +9633.6 in BrineCo2Pvt.hpp:869, BrineH2Pvt.hpp:630, BrineCO2FluidSystem.hpp:593.
+- Closest published template: hybrid-EoS flash (Wapperom, Heringer, Nichita & Voskov 2026, DARTS).
+- 01-study.md: goal, 5 priorities, constraints, 12 open questions; AXON 8/10; user rating pending.
+
+## 2026-11-25 — phase 1 gate passed; phase 2-literature opened
+- Artur 10/10 (AXON 8/10). Owner: "also check DARTS to see how they do" → added as priority 6 and as step 1 of
+  phase 2. PDFs: Artur will try to download; DOI list written (codebase lit/pdf/DOI-LIST.md, 29 DOIs, all checked
+  against Crossref; 12 priority A, 17 B; 4 open access).
+- Deviation recorded: next phase is 2-literature (masterplan), not the program default 2-plan.
+
+## 2026-11-25 — phase 2: DARTS code study done
+- open-DARTS darts-flash cloned read-only (/home/arturcastiel/projects/darts/darts-flash @ 328dc49, Apache-2.0;
+  the main open-darts repo has no flash). Two explore passes; synthesis codebase lit/darts.md (commit on main).
+- How DARTS does it: one EoS per phase slot (AQ restricted to x_H2O ∈ [0.6, 1]); Jager water + Ziabakhsh gases;
+  RR convex transforms (2 phases) / convex-Q negative-flash minimisation (>2); analytic implicit derivatives;
+  P–H transitions as a lever-rule mixture with T pinned; aqueous H from ∂lnφ/∂T on the ideal-gas datum.
+- Hand-checked: H2O–gas kij CO2 0.19014, N2 0.32547, C1 0.47893, no H2 (→0), no source; H2 λ/ξ copied from N2;
+  water-volume correlation frozen at 50 °C (ziabakhsh.cpp:247).
+- Open-access PDFs (Wapperom 2026 etc.) are blocked here by HAL's bot challenge → Artur downloads all from DOI-LIST.md.
+
+## 2026-11-25 — phase 2: Wang et al. 2026 read (first primary text)
+- PDF supplied by Artur (/mnt/c/henry/) → codebase lit/pdf/wang-2026.pdf (PDFs gitignored); note lit/papers/wang-2026.md;
+  check script lit/checks/wang2026_kcheck.py (commit 483ed0b on main).
+- Reproduced the paper's K at 343.15 K / 17 MPa within 0.7 % (CO2 51.7/52, H2 199/198, CH4 438/440, N2 442/442):
+  Tables 1–3 read as actual = printed × column factor (b(CO2) = 1.79e-3, not 1.79e3).
+- Eq. 12 printed as ln, but Table 5 coefficients behave as log10 (vs Duan–Sun CO2 and Li 2018 H2); open — reproduce
+  Fig. 7/Table 11 in proto or ask the authors. Eq. 14 (brine water activity) reads correctly.
+- Pitfall found: Chou psat below IAPWS psat → first Poynting node on the vapour branch → K 3.9× high.
+- H2–water k_ij 0.45 (fills the DARTS gap); DARTS N2 0.325 is the outlier against 0.48/0.4778.
+- Henry fits for H2/N2 stop at 353/348 K → for the thermal range prefer IAPWS G7-04 k_H; Wang's other pieces are separable.
+
+## 2026-11-25 — Wang Eq. 12 settled; water deck v01 delivered (deviation: deck during phase 2)
+- Table 13 reproduced (CO2 in mixed brine): 0.538 mol/kg with log10 vs paper 0.53, exp. 0.55; ln gives 0.817 →
+  Eq. 12 coefficients are log10 (issue 1 resolved). New issue 8: Eq. 14 summed per ion fails for mixed brines
+  (ln a_w = −1213 for the Table 13 brine; single salts fine). Commit dbd2255.
+- Deck v01 (owner request: continuation of the PH-Flash presentation, animations, Henry's law, brine): 34 slides,
+  12 animations, 5 parts (why water · Henry's law · brine · flash with water · checks/next). Runtime/theme/fonts
+  reused read-only from basis v34 (SHA-checked). All numbers from deck/data/gen_deck_data.py (Wang tables,
+  IAPWS G7-04 [check value −1.7508 reproduced], IAPWS-95, PR). Heat of solution CO2 −19.06 → +5.26 kJ/mol
+  (25 → 200 °C) agrees with raw/04. Mixing-cell chromatography: outlet CH4/N2 first, H2 peak, then CO2.
+- Checks: 77 stages rendered, no page errors/overflow; 43 animated transitions played with motion on.
+- Delivered: C:\manipulation\ph-flash-water\PH-Flash-Water-v01.html. Commit 4d26454 (codebase main).
+
+## 2026-11-25 — study guide v01 delivered (deviation: method-type document during phase 2)
+- method/study-guide.md + out PDF (46 pp., A4, deck fonts/KaTeX): Part I concepts (fugacity conventions; water phase
+  factor by factor; PR side + water k_ij; K-values; gas–water flash; explicit water stability [derived, tm = 1 − ΣW];
+  three-phase RR on convex Q; brine in the flash; energy: van 't Hoff, datum shift 2547.98 kJ/kg, φ_s, saturation-path
+  term, boiling jump + lever rule); Part II OPM mapping (verified file/line facts incl. checkStability_ calling CubicEOS
+  directly, MixtureEnthalpy closed-form residual, Co2BrineFluidSystem as template), 11-step implementation order with
+  dependencies (Track A aquifer storage / Track B oil), test catalogue (pinned numbers), traps checklist, decisions D1–D12.
+- New computed numbers (guide_numbers.py): IAPWS G7-04 at 300 K (H2 1.9702, CH4 1.4034, N2 2.1716; CO2 −1.7508 =
+  guideline), φ_s IAPWS-95 (0.993 at 70 °C, 0.918 at 200 °C → decision to keep φ_s), stability cases, satPath term.
+- Delivered C:\manipulation\ph-flash-water\PH-Flash-Water-study-guide-v01.{pdf,html}. Commit ea7066f.
+
+## 2026-11-25 — study guide v02 (wide edition) for the owner's 3440×1440 monitor
+- Monitor read from Windows (PowerShell): DISPLAY1 3440×1440, 96 DPI (100 %), Intel Iris Xe.
+- method/out/study-guide-v02-wide.html (7.1 MB, offline): ≥3000 px four zones — contents (scroll tracking, read/active
+  marks) | text 1000 px | deck slide of the section being read (77 stages, WebP 1600×900, steppable with [ ], slide
+  tabs , . ; L = live deck iframe via #/id/fragment, P = pin) | check yourself (answers hidden, A = all) over the
+  notation table. 2200–2999 px: three zones (panel under the slide); below: two/one.
+- Tested 3440×1300, 2560×1300, 1920×1000: no page errors, no horizontal overflow, live hash #/boiling/2 works.
+- Fix: appendix C answers Q2/Q5/Q11 rendered lists inline (pandoc needs a blank line) → rebuilt v01; delivered as
+  PH-Flash-Water-study-guide-v01.1.pdf (v01.pdf locked open on Windows). Commit 8b8445e.
+
+## 2026-11-25 — study guide v03 + deck v02: OPM ledger, DARTS, P–T framing, Henry vs EoS, flash before/now
+- Owner requests: DARTS section; water serves the P–T flash too; generality for mixtures; a formula for every
+  parameter incl. density; "In OPM" per concept (stability etc., checked in code); per equation: exists in OPM /
+  to implement / missing in the deck; "can I say Henry's law is like an EoS?"; how to compute stability, the
+  liquid–vapour split and the phase compositions, compared with the earlier (v34) presentation.
+- ref/opm-water-inventory.md (verified file:line inventory, opm-common 30fa09d). if97_opm.py: IF97 regions 1, 2°, 4
+  parsed from OPM headers, exact against iapws and IF97 check values.
+- Guide v03: 2.4 (Henry's law is the water phase's fugacity model, not an EoS; consistent via ∂/∂p → v̄, ∂/∂T → h̄),
+  3.2–3.4 IF97 + f_w^L, 3.8 generality, PR equations, 6.6/6.7 flash before/now with computed walk (Wilson K 4.6–145×
+  too small, g(0) = −0.896 → no split; Henry start, live K, 8 SSI iterations to 1e−10; live vs frozen K −5.3 %
+  water, +7.2 % H₂), 11 formula sheet, 12.2 equation ledger (38 rows: OPM has 15, partly 9, new 13, 1 test value;
+  deck v02 shows 34), 18 DARTS, appendix A.5 all ions / A.7 IF97 / A.8 ComponentCp, Q19–Q24.
+- Deck v02 (42 slides, 15 animations): phase-model, flash-steps, stability-water, live-k + backups b-water, b-pr,
+  b-flash, b-props. check.mjs: 99 states, no errors (remaining warnings: KaTeX √ paths, closing title as v01).
+- Wide test v03: 3440/2560/1920 no errors, no overflow; new sections map to slides 13, 22, 24 and Q23/Q24.
+- Delivered C:\manipulation\ph-flash-water\PH-Flash-Water-v02.html, PH-Flash-Water-study-guide-v03.pdf,
+  PH-Flash-Water-study-guide-v03-wide.html. Commit 3aa0e0c.
+- Found in OPM (to report, not fixed): Brine.hpp:374–383 viscosity sets T_C = 275 °C when T ≤ 275 K; salinity is a
+  static mass fraction; Michaelides a00 sign differs between Brine.hpp and BrineCo2Pvt.hpp.
+
+## 2026-11-25 — study guide v03.1: section 11.10 (property sources and salt)
+- Owner asked whether the answers on "other properties of the water mixture" and "do they consider salt" are in the
+  guide: the facts were spread over 2.4, 3.5–3.6, 9–11, not summarised. Added 11.10 (model derivatives vs
+  correlations; salt entry and limit per property; two salt descriptions; fixed salinity; OPM SALINITY) and Q25.
+- Delivered PH-Flash-Water-study-guide-v03.1.pdf and -v03.1-wide.html. Commit as logged in git.
+
+## 2026-11-25 — guide v04 + deck v03: alternatives for every formula; names and acronyms
+- Owner: "IAPWS G7-04 is one variation of Henry's formula, other is Wang…; IAPWS, Wagner–Pruß; explain the
+  acronyms" → "this for everything".
+- Verified: IAPWS document codes (iapws.org: R6-95(2018), R7-97(2012), SR1-86(1992), G7-04, R12-08); Crossref:
+  Saul & Wagner 1987, Wagner & Pruß 1993, Harvey 1996, Span & Wagner 1996, LBC 1964; OPM code: HenryIapws Eq. 5
+  form (E/T·Λ(τ), 273.16 K), EOSType PR/PRCORR/RK/SRK, Garcia V_φ and Ezrokhi (DENAQA/VISCAQA) in BrineCo2Pvt,
+  IAPWS 2008 viscosity in H2O, Spycher K0 sets in Brine_CO2.
+- Computed (gen_deck_data.py::variants): H at 25/70 °C by 7 formulas — at 70 °C van 't Hoff +12…+27 %,
+  DARTS H₂ (Akinfiev–Diamond) −11 %, OPM K_D·p_s within 1.3 %; p_s four formulas within 0.14 %; ρ_w constant
+  18.1 cm³/mol +1.0 %; f_w^L variants within 0.6 %.
+- Guide v04 (85 pp.): 3.1 four "Henry's constants" + 10 formulas + comparison; "Other formulas in use" boxes in
+  3.2–3.6, 4, 7.4, 8.2, 10.6, 11.7; appendix F (all choices), G (names/acronyms/keywords); Q26–Q28.
+- Deck v03 (45 slides): b-henry-forms, b-choices, b-names. check.mjs 102 states, no errors.
+- Delivered PH-Flash-Water-v03.html, PH-Flash-Water-study-guide-v04.pdf, -v04-wide.html.
+
+## 2026-11-25 — guide v04.1 + deck v03.1: links and checks, K slide as arithmetic, PR vs Henry, water in every phase, Eq. 9
+- Owner: links to IAPWS G7-04 "and everywhere we need"; more didactic; "I understand better with the equations";
+  the K slide (52, 198, 440, 442) "cannot be understood at all"; what Peng–Robinson gives and how it relates to
+  Henry; is water a component of gas and oil; explain Eq. 9 term by term.
+- Downloaded IAPWS PDFs (G7-04, IF97, IAPWS-95, SR1-86, R12-08) to lit/pdf/iapws/ (gitignored, .gitignore extended).
+  lit/checks/iapws_check.py: G7-04 Tables 6–7 (Eq. 3 and Eq. 5, 4 gases × 4 T) and IF97 Tables 5 and 35 read
+  from the PDFs — all match (iapws_check.out). G7-04 text confirms Eq. 5 uses E/T (T in K) and f(τ) = ρ'/ρc − 1.
+- All DOIs resolved at doi.org; references grouped (IAPWS, papers, code) and linked; 103 external links in the
+  wide guide (open in a new tab), 112 link annotations in the PDF.
+- Computed: PR liquid water at 70 °C/17 MPa ρ 824.0 vs IF97 985.1 (−16.4 %), f −5.9 %; water in n-C10 (OPM
+  constants) 0.23–0.77 mol % for k_ij 0.5–0.3 vs 0.99 % in a CO2 gas; Eq. 9 terms for CO2 21.95 − 0.25 + 3.30 +
+  10.54 = 35.54 cm³/mol.
+- Deck k-build rebuilt as an equation table (H ÷ p × Poy ÷ φ = K, column per step), a K scale (stays in water /
+  goes to gas) and the Wang p. 13 comparison in words; checks slide and references (DOI links) updated.
+- Delivered PH-Flash-Water-v03.1.html, PH-Flash-Water-study-guide-v04.1.pdf, -v04.1-wide.html.
+
+## 2026-11-25 — guide v05 pilot: didactic redesign of chapter 3.1–3.3
+- Owner: tables without "how it was done"; symbols (T_R) not explained at the equation; "always give a numerical
+  example on how to calculate things"; "the organization of this study is degrading … think deeply how to be more
+  didactic".
+- Redesign: one running example (Cell A: 343.15 K, 17 MPa, CO₂-rich gas over water); six-step template per quantity
+  (why, equation, where-block with every symbol and unit, by hand for Cell A, check, in OPM); "how this table is
+  made" under every table; alternatives moved to appendix F (F.1–F.3) with one worked by hand.
+- Pilot applied to 3.1–3.3 (Eq. 3 term by term, four-gas table, x_CO₂ = f/(H·Poy) = 0.01916; Wang Eq. 7 by hand;
+  IF97 region 4 and Wagner–Pruß by hand; Poynting constant-volume 1.2354 vs integrated 1.2377; van 't Hoff by hand
+  439.0 MPa). All numbers from guide_numbers.py (cellA). Delivered PH-Flash-Water-study-guide-v05-pilot.pdf/-wide.html.
+- Pending owner decision: apply the template to the rest of the guide.
+
+## 2026-11-25 — guide v05 and deck v04: the template applied everywhere
+- Owner approved: all chapters (Part I and II), Cell A = the deck's split cell (+1 mol/kg NaCl for brine), deck by-hand
+  slides. STYLE.md written; five agents converted ch. 1–2/3.4–3.8, 4–5, 6–9, 10–11, 12–18 in parallel (numbers/ch*.py).
+- Guide v05: 173 pages, 106 where-blocks, every table with "how this table is made", alternatives in F.1–F.10 each
+  worked by hand. F.0 points to section and F section. Appendix B lists the number modules; Ω_a/Ω_b note [decision]
+  (OPM exact in ch. 4–5, 12–18; rounded PR76 in deck-derived ch. 6–11; ln φ differs < 1e-4).
+- Fixes at integration: v̄∞ "at p_s" was evaluated at 0.1 MPa (now p_s); IF97 M_w = 18.01518 g/mol as OPM
+  Common.hpp:59; DARTS Akinfiev–Diamond H₂ now darts-flash 328dc49 (η 0.352215, τ −3.96093, β 5.13862, Γ −1.93605e-4/bar,
+  Γp term) → H₂ −2.5 % vs G7-04 (was −11.0 % with open-DARTS E1 values); DARTS water volume: pressure coefficients at
+  50 °C at every T (not "frozen above 50 °C"), also in lit/darts.md; Q5/Q6 placeholders; SimpleCO2.hpp:117.
+- Deck v04: 59 slides; symbol lists on main equation slides; 14 by-hand backup slides (46–59) fed by WaterData.guide.
+- Delivered: PH-Flash-Water-study-guide-v05.pdf, -v05-wide.html, PH-Flash-Water-v04.html. Commit d98fcad.
+- Open (from agents): Eq. 14 osmotic coefficients look odd (0.744 at 25 °C, 1.033 at 70 °C) vs real NaCl data —
+  reference values were from memory; Spycher K°_w coefficients from OPM code, primary table not re-read; water–n-C₁₀
+  k_ij 0.5 and n-C₁₀ k_ij 0 are our choices; with live K at 17 MPa Cell A + 1 % n-C₁₀ has no three-phase state (gas and
+  oil merge; ch. 8 uses frozen K, three phases appear at 8 MPa); volume shift does not cancel in K (s_i·B_i), which
+  shift Wang assumed unknown; water salt-enthalpy term +93 J/mol unchecked; H₂ salt term Li vs Wang differ ×10.
+
+## 2026-11-25 — guide v05.1: two-phase scope, several gases at once, pros and cons
+- Owner: "OPM does not have three phase; remove this explanation, not a target now; we need Henry's law for two
+  phase". **[decision]** Scope = two-phase gas–water flash. Removed chapter 8 (three phases) and every three-phase
+  part (7.4, energy balance, formula sheet, F.0/F.8, Part II step 8, test 8a, trap, D12, DARTS copy row, Q13/Q18
+  rewritten, glossary AFWF, uncited refs Lapene/Okuno/Michelsen 1994/Pan trust region). Renumbered chapters 9–18 →
+  8–17 (single-pass token converter, cross-refs validated), steps 9–11 → 8–10, tests 9x/10x → 8x/9x, ledger rows
+  27–38 → 26–37 (37 equations: 15 exist, 9 partly, 12 new, 1 test value).
+- Owner: "explain several gases dissolving, with an example; Henry's law, salinity, density". New 3.9: Cell A's four
+  gases by hand in pure water and 1 mol/kg NaCl, coupling table (independent in water, coupled in gas through φ and
+  the split; φ_H₂ = 2.57 → 2.57× more H₂ than ideal), brine split shows −2 % on minor gases via V +2.9 %, density
+  993.9 (pure) and 1029.5 kg/m³ (brine, per kg water). numbers/multigas.py; Q30; deck h-multi.
+- Owner: "pros and cons of Søreide, Spycher–Pruess and PR + Henry to justify". Chapter 1 table (lit/raw/02 §5–6,
+  Wang Tables 9–11; different data sets flagged) + four reasons + what we accept; deck backup b-three-ways.
+- Delivered: PH-Flash-Water-study-guide-v05.1.pdf (170 p), -v05.1-wide.html, PH-Flash-Water-v04.html (59 slides).
+  Commit 8811d58.
+
+## 2026-11-25 — k_H rename; v06 didactic pilot (guide ch. 1–3.1, deck v05)
+- Owner: "Henry's constant confuses me with enthalpy". **[decision]** Henry's constant = k_H (IAPWS symbol)
+  everywhere (guide, deck, glossary); H/h stay enthalpy; DARTS's k^AD_H, Torín-Ollarves's k_H^m.
+- Owner: "still quite bad; search skills online; make it didactic; max effort; write for humans who build knowledge;
+  analogies from my two-phase PR flash and my P–H flash; definitions reachable when presented and later; no acronyms".
+  Installed skills didactician, make-lecture-kit, doc-coauthoring, technical-writing, debloat. STYLE.md v06.
+- Pilot: front "How to read this guide"; ch. 1 (your flash → water breaks it → one change φ^aq → Cell A → map 1.5);
+  ch. 2 (equal fugacity, three references with γ^R ≈ 52 and γ* = 1.00, k_H = p_s φ^{L,∞}, dilute independence, not
+  an EoS, why this model); ch. 3 head + 3.1 (4-step k_H example, 300 K check). Glossary hover definitions, symbols
+  side panel (wide), shared figures (figs/make_figs.py), new appendices F.11, H (check values), I (sources/notation).
+- Two fresh-reader passes (agent as Artur) + pedagogy review; fixes: one model on pilot pages (IAPWS k_H 381.6, IF97
+  f_w^L 0.03456, frozen PR gas, k_ij water–CO₂ 0.18 stated; K_w 0.00992 vs split's 0.00997 explained), Poy in the
+  Henry reference row, γ^H → γ*, every display chain reproducible from printed values, map moved to 1.5.
+- Deck v05: 62 slides; new you-built, one-change (k-ratio figure), map; README/SKELETON updated.
+- Delivered: PH-Flash-Water-study-guide-v06-pilot.pdf (169 p), -v06-pilot-wide.html, PH-Flash-Water-v05.html.
+  Commit 899963f.
+- Open for rollout: canonical Cell A dataset (split rerun with the guide's model); renumber questions in story order;
+  rewrite 3.2–17 in the v06 shape; appendix G from glossary.json; deck main arc (~16 slides).
+
+## 2026-11-26 — v06 rollout: whole guide and deck on the approved pilot's shape
+- Owner approved the pilot; chose one canonical Cell A dataset and question renumbering. Asked: how several gases
+  dissolve at once and vice versa; how the water phase affects Peng–Robinson; how the water-phase density is computed.
+- **[decision] One model for every Cell A number** (`numbers/canon.py`, `guide.canon`): IAPWS G7-04 k_H, Wang
+  Poynting volumes, IF97 f_w^L, Wang γ/a_w, Peng–Robinson at the gas composition (live). `model.k_parts(model=
+  "guide"|"wang")`; Wang's own correlations only for paper checks (`kbuild.wang`, `table13`). Cell A pure: V 0.08372,
+  x_CO₂ 0.01851, y_w 0.92 %, K_CO₂ 51.65, K_w 0.00939, gas 507.6, water phase 993.9 kg/m³; brine 1029.5 kg/m³.
+- Six agents rewrote ch. 3.2–17, F, new H.3–H.6 and the deck (20-slide main arc + backups); new §3.10 (water-phase
+  density from v̄^∞), §4.1 (Peng–Robinson sees only the gas), §5.1 (what 52/198/440/442 are), §6.1 (Henry start K vs
+  Wilson; flash order start K → split → stability only if one phase), §8.1–8.3, §9 on the enthalpy identity.
+- Tooling: glossary.d merge + generated appendix G table; deck-map.json → appendix D and the wide slide column;
+  renumber_questions.py (89 questions in story order); bare "Check yourself" numbers expanded from appendix C.
+- Three fresh-reader reviews (ch. 3–5, 6–10, deck) → fixes: φ^V direction for H₂'s K (4.6), stability order made
+  explicit, §3.3 slimmed, research notes moved to ch. 16, symbol clashes (Sechenov h → s; trial sum ΣW; energy
+  residual r_H; Peng–Robinson slope ψ), source-tagged equation numbers, last-digit chains.
+- Open: salt enthalpy slopes; Michaelides a₀₀ sign; Wapperom check of the explicit water trial; Plyasunov (2000)
+  unread; v̄^∞ in brine = pure-water value [decision].
+- Deck review fixes: Cell A on slide 5, charts labelled "CO₂ + water only"/"frozen", guide K on slide 11, P–H
+  result of Cell A on slide 17, subscripts in charts, acronyms written out.
+- Delivered: PH-Flash-Water-study-guide-v06.pdf (189 p), -v06-wide.html, PH-Flash-Water-v06.html (59 slides: 20 main +
+  backups). Commit 8cbcbcb.
+
+## 2026-11-26 — v06.1: chapter 18, the whole flash on one cell
+- Owner: "still disorganized; append a section with CO₂, methane and maybe H₂, gas + water, explain everything".
+  New Part III / chapter 18 (Cell B: water 0.85, CO₂ 0.08, CH₄ 0.05, H₂ 0.02; 70 °C, 17 MPa): 18.1–18.12 in
+  computation order with a flow figure, each step with equation, by-hand numbers and "Explained in". Results: 9
+  iterations, V 0.14062, start→live K water −54 %, H₂ +86 %; y_w 0.45 % (half of Cell A: φ_w^V 0.447 vs 0.217);
+  gas 214.8, water phase 989.0 kg/m³, S_g 0.537; H −34.602 kJ/mol; brine x_CH₄ −21.8 %. numbers/cellb.py, H.7, Q90–Q94.
+- Delivered PH-Flash-Water-study-guide-v06.1.pdf (209 p) and -v06.1-wide.html. Commit 402b132.
+
+## 2026-12-03T15:35:53+00:00 — resumed
+- Owner reopened the project: "explains Henry's law, making into a presentation". State: study guide v06.1 (209 p,
+  ch. 18 Cell B), deck v06 (59 slides: 20 main + backups); codebase clean at 402b132. Awaiting the owner's choice of scope.
+
+## 2026-12-04T07:22:05+00:00 — Water–gas EQ deck v01 (new presentation on Khoshnevis's slides)
+- Owner: a new presentation (not a guide chapter) built on N. Khoshnevis's "Water Gas Equilibrium" slides (GEM/WinProp,
+  E300 GASWAT) as the core, in the v06 style, for OPM developers; download every cited paper; map how to build it; fill
+  the gaps and explain each part of the implementation.
+- Papers: 6 obtained legally (Saul–Wagner 1987, Kestin 1981, Bakker 2003, Duan–Sun 2003, Duan 2007, Fernández-Prini 2003);
+  13 paywalled listed with Crossref-verified DOIs for the owner (DOI-LIST.md section); books and manuals recorded.
+  Download agent died on a network timeout; finished directly.
+- Verified: Saul–Wagner coefficients; Rowe–Chou via Kestin (slide misprint 1022783 → 102.2783); Bakker B8b/B8c and T bases;
+  log10 (Duan–Sun) not Bakker's printed ln; Harvey's form = G7-04 Eq. 15 (T_c 647.096). By magnitude: Lyckman 0.095, N₂
+  k_salt is ln, H₂S v̄ broken, CH₄ v̄ in °C.
+- numbers/gem.py → gem.json: Cell A route H (Harvey) x_CO₂ +2.1 %, y_w −6.9 % vs guide; route L +10.5 %; slot-by-slot.
+- deck-gem/ (Water-Gas-EQ-v01.html, 2.3 MB): 32 main + 6 backup slides; 9 parts; SOURCE/GAP/IN OPM marks; 8 animated
+  charts; render check: no errors, no overflow except KaTeX brace paths. spec/gem-route-build-map.md (build order).
+  Commit b6c1fb9. Delivered C:\manipulation\ph-flash-water\Water-Gas-EQ-v01.html.
+
+## 2026-12-04T10:04:13+00:00 — download all papers
+- Publishers block scripted downloads (Cloudflare, even on TNO/SURF); HAL behind Anubis. Not bypassed.
+- Unpaywall on all 34 remaining DOIs (DOI parser fixed for DOIs with parentheses): obtained spycher-pruess-2010
+  (eScholarship) and torin-ollarves-trusler-2021 (Spiral, accepted manuscript); moncorge-2022 found in Downloads.
+  Now 9 papers in lit/pdf (+ wang-2026, iapws/).
+- 30 paywalled + Cramer 1982: lit/pdf/papers-to-download.html (also C:\manipulation\ph-flash-water\; opened in the
+  owner's browser) and lit/pdf/import_downloads.py (matches title phrase + first author on page 1; a looser first
+  version gave 4 false matches, removed). Commit c669565.

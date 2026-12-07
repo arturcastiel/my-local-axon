@@ -1,0 +1,53 @@
+{
+  "seat": "presentation-designer",
+  "round": 1,
+  "reason": "Recommendation: A, assessed in the requested C, A, B order. It best leads with the project promise, then gives the audience a usable simulator contract before the demonstrations; its distinct evidence and closing scorecard also avoid making the opening delivery map do every job. Relative protocol scores (not rubric scores) are A 8.0, B 7.1, C 7.5. The gain is a clearer project-result story and earlier boundary-setting; the cost is four framing slides and a potential delay to the first animation. The 25-minute slot and mixed audience are provisional, and none of these budgets is rehearsal-verified. I have no base rate or audience test showing that A's structure will outperform B or C for this room; general assertion-evidence and glance-test principles are not empirical talk-success evidence. R1/R2 remain partial across all options because the source/paraphrase status and the actual three summary sentences are not explicit on the slides. A is the strongest skeleton, not a 10/10 or scientific validation.",
+  "answer": "A",
+  "confidence": 0.67,
+  "option_scores": {
+    "A": 8.0,
+    "B": 7.1,
+    "C": 7.5
+  },
+  "quality_scores": {
+    "A": [0.5, 0.5, 1, 1, 1, 1, 1, 0.5, 1, 0.5],
+    "B": [0.5, 0.5, 0.5, 1, 1, 1, 1, 0.5, 1, 0.5],
+    "C": [0.5, 0.5, 0.5, 0.5, 1, 1, 1, 0.5, 1, 0.5]
+  },
+  "repairs": [
+    {
+      "criterion": "R1",
+      "slide": "A2",
+      "change": "Label the D1/D2/D3 wording as a paraphrase of the traceable pitch mapping; state that the original proposal PPTX was not relocated, rather than implying a verbatim proposal quotation."
+    },
+    {
+      "criterion": "R2",
+      "slide": "A3",
+      "change": "Write the three takeaway sentences in the skeleton itself—one each for capability, delivered evidence/status, and the DA/report boundary—instead of only specifying a three-sentence summary."
+    },
+    {
+      "criterion": "R4",
+      "slide": "A5–6 and A23",
+      "change": "Make the simulator schematic distinguish FAULTS face records from MULTFLT strength control, show include ownership/placement (RUNSPEC versus GRID/EDIT) and active-reference replacement in the runnable copy, and retain the ECLIPSE-pending label."
+    },
+    {
+      "criterion": "R8",
+      "slide": "A8–19 and A21",
+      "change": "Add concise case/input-change labels at every handoff, especially the alternate w5 routes and the separate Norne/48-cell tests; preserve named v5 animation reuse and test both the 25- and 15-minute routes in rehearsal."
+    },
+    {
+      "criterion": "R10",
+      "slide": "A23–24",
+      "change": "Turn the open-item/checklist reference into an implementation ledger with named owner placeholders, evidence/source and animation links, release/writer decisions, and explicit fail-closed status for unrun ECLIPSE."
+    }
+  ],
+  "dissent_class": "SUBSTANTIVE",
+  "evidence_that_would_change_view": "A time-boxed rehearsal with representative mixed stakeholders showing that A's framing delays comprehension or leaves too little demonstration time would move my preference toward C (if case transitions remain unmistakable) or B (if keyword-led navigation tests better). A prototype comprehension test, verified slide timings, and an audited source-to-slide ledger could also change the scores; evidence of source mismatch or a failed simulator contract would lower readiness regardless of narrative.",
+  "premortem": [
+    "The four-slide opening consumes the slot; the first live demonstration arrives too late.",
+    "Viewers infer one continuous case across distinct inputs, Norne file checks, and the separate small Flow benchmark.",
+    "OPM benchmark or Norne evidence is repeated as full-field/commercial-simulator validation despite the pending ECLIPSE run."
+  ],
+  "advisory_only": true,
+  "human_review_required": true
+}
