@@ -325,3 +325,19 @@ prohibitions:    8 active (0 promoted)
 - Delivered: guide-gem/Water-in-OPM-Flash-Guide-v01.md (76,069 words; 26 chapters, 5 parts, appendices A–E; checks
   pass) + Windows copy C:\manipulation\ph-flash-water\; README rewritten (decisions, scope, open items, changelog).
 - Not committed (no grant): 03-commit-guide.sh now makes two commits (guide; lit/notes), AXON trailer only.
+
+## 2026-12-07 — HTML editions and the topics page
+- Owner: an HTML version, then a concise topics version ("you do this, you use that", didactic) with links into it.
+- guide-gem/tools/: ids.lua (anchors #s13.7, #ch19, #sA.9, #partV, #appB), post.py (1,537 auto cross-reference links,
+  searchable collapsible sidebar, link check), topics_links.py ([[13.7]] syntax), guide.css/js, build-html.sh (--win).
+- out/Water-in-OPM-Flash-Guide-v01.html (0 broken links; false-positive audit of auto-links clean; Playwright shots ok).
+- Water-in-OPM-Flash-Topics-v01.md (5,970 words, 21 topics, 129 links, all resolve; 144 numbers all verbatim in the
+  guide) → out/Water-in-OPM-Flash-Topics-v01.html. Both copied to C:\manipulation\ph-flash-water.
+- Guide fix: 3.2 pitfall "water k_ij never change the dissolved gas" → "barely move (+0.08 %)" (also in topics).
+- Deck requested (≤ 20 slides, OPM only, equations): brief tno-team / Reveal / theme C; builder running in
+  tno-presentations (dist/Water-OPM-Grid-v1).
+- Deck done (2026-12-07): tno-presentations dist/Water-OPM-Grid-v1/ (+ .zip), theme C, Reveal.js offline, 20 slides
+  (equation layout for the governing equations; equations pre-rendered SVG with the theme's MathJax 4.1.3/STIX2).
+  Fit check clean (132 boxes), no JS errors, no network; 132 numbers all verbatim in the guide; all 20 slides
+  screenshot-checked. Source content/water-opm-v1/ (slides.py, build.py, render_math.mjs, check_deck.py).
+  Copy: C:\manipulation\ph-flash-water\Water-OPM-Grid-v1\index.html. Limitation: Chromium only (no PowerPoint check).
