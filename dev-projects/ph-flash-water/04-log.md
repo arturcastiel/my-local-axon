@@ -271,3 +271,57 @@ branch:         main
 - 30 paywalled + Cramer 1982: lit/pdf/papers-to-download.html (also C:\manipulation\ph-flash-water\; opened in the
   owner's browser) and lit/pdf/import_downloads.py (matches title phrase + first author on page 1; a looser first
   version gave 4 false matches, removed). Commit c669565.
+
+## SESSION RESUME — 2026-12-07T08:58:59.238427Z
+project:         ph-flash-water
+phase:           2-literature
+workflow-step:   build
+branch:          main  (git: main  ✓)
+shadow:          fresh:8 stale:0 branch-stale:0
+reviewer:        no PR in review
+prohibitions:    8 active (0 promoted)
+
+
+## 2026-12-07 — Guide v01: water and brine in OPM's P–T and P–H flash (GEM route)
+- Owner: a highly didactic, straightforward guide with context on how to add Henry's law and the other laws of the
+  water–gas equilibrium slides (Khoshnevis, Dec 2026) so water/brine is computed by OPM's P–T and P–H flash — EOS,
+  stability test, fugacity laws, changing Peng–Robinson, density models, everything — against OPM master, and how to
+  take it there.
+- OPM master study (network, read-only): opm-common 62b2bce, opm-simulators d50cbdc. Since 30fa09d: EOS regions,
+  PHFlash Newton stages, stability tolerance 1e-8, water TODO at PTFlash.hpp:749-750; simulator thermal laws in #if 0;
+  FlashIndices energy/water index collision.
+- Kestin, Khalifa & Correia (1981) pp. 72–73 read from page images: viscosity Eqs. 1–10 and Rowe–Chou NaCl terms [verified].
+- Delivered guide-gem/ (61,849 words): front + two-page quick path, Parts I–V (26 chapters), appendices A–E;
+  Water-in-OPM-Flash-Guide-v01.md assembled; README with decisions and open items. Two fresh-reader reviews (Cell A
+  rebuilt from the text to 4–6 digits), one revision round, two editor passes.
+- Decisions: default set G7-04 / Wang v̄ / Bakker CO₂ salting (Wang's CO₂ value flagged) / IF97 / a_w = 1 / Batzle–Wang;
+  unshifted gas φ meets the water phase; incompressible extension below p_s; salinity fixed per flash call; one-pass
+  water trial; insoluble components stay out; one-constant enthalpy datum shift. Pull-request plan C1–C17, S1–S4.
+- Found: slide 15 start exponent misprint (problem 9) and six smaller slips; HenryIapws.hpp = G7-04 Eq. 5 × p_s; Wang
+  a_w implies osmotic coefficient 1.033 at 70 °C [open]; build map §3.4 −28 vs gem.json −20.3.
+- Not committed (no grant): owner scripts in ~/axon-owner-actions/ph-flash-water-2026-12-07/ (01 papers, 02 preview,
+  03 commit, 04 optional trailer fix).
+
+## 2026-12-07 — Guide v01 rev 1: slides default, implementation guide, two-phase v1, OPM refs audited
+- Owner decisions (revision plan §6–§8): the slides' correlations are the default set (study guide's set = the
+  alternative, GASWAT = the E300 alternative); "not a paper — a guide to fill the gaps", didactic about the algorithms,
+  both directions explicit; Negar's slides as the backbone ("From the slides" on every section); the owner's list
+  answered explicitly (PR changes, densities, viscosities, salinity, everything in between); v1 = gas + water/brine only.
+- Combined pass by W1/W2/W3, then front/back editor (new 00c: "Follow the slides", "Your list, answered"), body
+  consistency editor, and an audit of every OPM reference on the pins (485 refs: 479 OK, 4 shifted, 2 changed, 15
+  claim-level findings; 32 corrections applied exactly once). Writers had used stale local clones (opm-common 30fa09d,
+  opm-simulators ab07058); all lines now master's. Found: five more Wilson-K callers for the start-K hook (opmflash
+  makeState, FlowProblemComp::initial, CompWell_impl, CompWellPrimaryVariables_impl, co2ptflashproblem); PHFlash stage 1
+  already calls FluidSystem::fugacityCoefficient (fifth AD type); well equations N + has_water; flowexp_comp3_2p built
+  by default. opm-common master moved to 9a0ce2e (3 commits, no cited file); opm-simulators unchanged.
+- New sections: 3.4 how Peng–Robinson changes; 7.5 where salinity enters (molality ↔ mass fraction); 13.7 two-phase
+  box (second liquid detected and reported); 19.6–19.8 PR/properties/salinity in code; 20.4 second-liquid report.
+  PR plan re-sequenced: v1 (M1) = C1–C11 + S1–S2; after v1 S3, C12–C14 (options); later C15–C17 + S4 (three phases).
+- Papers: legal fetcher found only Cramer (1982) (NTIS NTRL PB83111443, public domain) → lit/pdf/cramer-1982.pdf;
+  13 journal papers have no legal open copy. Cramer read from page images: Eq. 12 log₁₀ Setschenow form; Eq. 8
+  ion-counting mole fraction (flash uses salt-free x as GEM: basis pitfall in 7.5, correction [open]); Table 13 brackets
+  Bakker's Cell A k_salt (CO₂ 0.08977, CH₄ 0.11669). Owner lists + DOI-LIST updated (31 of 33 missing).
+- Fixed in project notes: CO₂ v̄ fit with T in °C gives −20.3 (gem.json vbarCO2C), not −28 (build map, route checks).
+- Delivered: guide-gem/Water-in-OPM-Flash-Guide-v01.md (76,069 words; 26 chapters, 5 parts, appendices A–E; checks
+  pass) + Windows copy C:\manipulation\ph-flash-water\; README rewritten (decisions, scope, open items, changelog).
+- Not committed (no grant): 03-commit-guide.sh now makes two commits (guide; lit/notes), AXON trailer only.
