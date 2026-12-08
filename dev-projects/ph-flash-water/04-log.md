@@ -341,3 +341,15 @@ prohibitions:    8 active (0 promoted)
   Fit check clean (132 boxes), no JS errors, no network; 132 numbers all verbatim in the guide; all 20 slides
   screenshot-checked. Source content/water-opm-v1/ (slides.py, build.py, render_math.mjs, check_deck.py).
   Copy: C:\manipulation\ph-flash-water\Water-OPM-Grid-v1\index.html. Limitation: Chromium only (no PowerPoint check).
+
+## 2026-12-08 — Eleven slide references obtained, moved and catalogued
+- Owner downloaded via TNO access (Downloads\papers-08-12-26): lyckman-1965, soave-1972, suleimenov-krupp-1994,
+  soreide-whitson-1992, perez-heidemann-2006, jossi-1962, li-nghiem-1986, peng-robinson-1976, heidemann-prausnitz-1977,
+  rettich-1981, rowe-chou-1970. Moved to lit/pdf/<key>.pdf: SHA-256 equal to the originals, first pages checked
+  (6 by import_downloads.py, 5 by the DOI in the file name). 10 originals deleted; je60044a016.pdf locked by a
+  viewer (project copy verified); the zip in Downloads left untouched.
+- Catalogue: lit/pdf/CATALOG.md (make_catalog.py; Crossref metadata in crossref.json; 2 Crossref title errors
+  corrected): 22 papers held, 5 IAPWS releases, 20 of 33 wanted still missing (★ harvey-1996). DOI-LIST.md statuses
+  + round note; import-log.json refreshed; owner lists marked (11 rows each; a mis-tag on Harvey's row reverted).
+- Next (offer): read the eleven to close the [open] items (N₂ log base, H₂S unit, Lyckman constant, Li–Nghiem p_ref,
+  Rowe–Chou w factor, Søreide–Whitson check, Jossi–Stiel–Thodos equations), then update guide/topics/deck.
