@@ -353,3 +353,17 @@ prohibitions:    8 active (0 promoted)
   + round note; import-log.json refreshed; owner lists marked (11 rows each; a mis-tag on Harvey's row reverted).
 - Next (offer): read the eleven to close the [open] items (N₂ log base, H₂S unit, Lyckman constant, Li–Nghiem p_ref,
   Rowe–Chou w factor, Søreide–Whitson check, Jossi–Stiel–Thodos equations), then update guide/topics/deck.
+- 2026-12-08 owner: "'its water phase trades nothing' — be precise". Replaced the trade metaphor everywhere with the
+  physical fact (water phase has no components, waterCompIdx = −1; PTFlash splits oil–gas only; x_CO₂ = 0 in water,
+  y_w = 0 from the water phase; H₂O in the gas only as a cubic component, 18.3): guide ch. 1 and 20 titles, 18.2
+  title, front matter (3 places + contents), 19.1 wording, topics page, README. Re-assembled (76,098 words), HTML
+  rebuilt (0 broken links), Windows copies updated. Deck: v2.1 gets slide 5/7 titles + a metaphor sweep (builder).
+- 2026-12-08 deck v3 delivered (tno-presentations dist/Water-OPM-Grid-v3 + zip; C:\manipulation\ph-flash-water\Water-OPM-Grid-v3):
+  30 content slides + 5 dividers, organised by GAS side / AQ side, NOW / MODIFY / ADD tags, direction colours
+  (teal gas→water, vermilion water→gas), the owner's seven questions on slide 2 with links (recap answers them),
+  today-in-equations (slide 4), stays/modify/add overview (5), A/B/C table (11), CO₂ worked example (12), coefficient
+  tables (17–19), today→modified in expressions (26–28), 9 flowcharts; guide + topics HTML bundled, 138 guide links +
+  67 internal links resolve. Checks: 48 setups zero overflow (independently confirmed in 3 Chromium setups),
+  symbols defined per slide, provenance (numbers verbatim, Negar-only correlations with slide numbers, no code in the
+  expressions part). Owner steers today: precise wording (no "trades"), m defined, per-gas A/B/C, Negar's correlations,
+  both directions highlighted, side organisation, now/modify/add, ≤30 slides.
