@@ -373,3 +373,10 @@ prohibitions:    8 active (0 promoted)
   "Constitutive models" of gas and water phase; salinity in violet + SALT badge + "enters four places, never RR" map;
   CO₂ + CH₄ + H₂ at once (equations 32–37) + side-by-side Cell A numbers. Checks: 48 setups 0 problems (independently
   re-confirmed in 3 Chromium setups), fit/stress, symbols, notation, links, provenance; screenshots looked at.
+- 2026-12-08 comparison document: guide-gem/compare/Water-Models-OPM-DARTS-Jutul-v01.md (7,207 words; G1–G7, A1–A12,
+  F1–F6; proposal vs DARTS (darts-flash 328dc49, open-darts a4689b7) vs Jutul (JutulDarcy.jl 178b59b,
+  MultiComponentFlash.jl f283b49, GeoEnergyIO.jl 69658b5), code quotes matched at pinned commits) + HTML (build-html.sh
+  extended; Windows copy). F5 made precise (OPM three stages; lever rule optional C14). Parameter answers: CO₂–CH₄ k_ij
+  unsourced in both codes (DARTS 0.0936 uncited; Jutul 0) → keep 0; V_c from Jossi 1962 Table 1 ρ_c (0.467/0.32/0.162)
+  agrees with CoolProp (Jutul) within 0.6 %. Deck: v3.2 being finished by deck-finisher (old builder cancelled) + the
+  DARTS/Jutul slide.
