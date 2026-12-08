@@ -380,3 +380,11 @@ prohibitions:    8 active (0 promoted)
   unsourced in both codes (DARTS 0.0936 uncited; Jutul 0) → keep 0; V_c from Jossi 1962 Table 1 ρ_c (0.467/0.32/0.162)
   agrees with CoolProp (Jutul) within 0.6 %. Deck: v3.2 being finished by deck-finisher (old builder cancelled) + the
   DARTS/Jutul slide.
+- 2026-12-08 papers-verifier: 11 papers read (files/papers-verify.md, page-image checked). Settled: N₂ salting-out is ln
+  (Pérez–Heidemann Eqs. 8/18); H₂S °C, log₁₀, true ionic strength (Suleimenov–Krupp); Lyckman 0.095 (H–P and L–N Eq. 19);
+  Li–Nghiem H* at p_ref = 0 with Lyckman v̄ (Eq. 17), CO₂ k_ij misprint, no H₂S row; Rowe–Chou −½·x·P²·H (Eq. 6);
+  Søreide–Whitson water T_c 647.3 K, N₂ misprint; PR/Soave constants; Rettich = CH₄ fit source (uncheckable); JST
+  confirmed; slide problem 9 settled. Owner decisions: N₂ ln default + GEM-log₁₀ switch; regenerate route LN; apply all.
+  gem.py edited (route L Poynting from 0 with Lyckman; default brine with N₂ ln) → gem.json regenerated: route H
+  unchanged, route L 26 values changed (x_CO₂ 0.02045019 → 0.019885631), 15 new keys (diff in files/gem-diff-20261208.txt;
+  backups gem.py/gem.json.before-20261208 in session files). CATALOG statuses updated (11 read). guide-reviser running.
