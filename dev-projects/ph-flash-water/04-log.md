@@ -367,3 +367,9 @@ prohibitions:    8 active (0 promoted)
   symbols defined per slide, provenance (numbers verbatim, Negar-only correlations with slide numbers, no code in the
   expressions part). Owner steers today: precise wording (no "trades"), m defined, per-gas A/B/C, Negar's correlations,
   both directions highlighted, side organisation, now/modify/add, ≤30 slides.
+- 2026-12-08 deck v3.1 delivered (dist/Water-OPM-Grid-v3.1 + zip; C:\manipulation\ph-flash-water\Water-OPM-Grid-v3.1):
+  33 content + 5 dividers. Henry's law / Raoult's law named on the AQ side (authors + Negar slides); notation slide
+  (103 symbols, one meaning each, guide D.2); 45 equations numbered (1)–(45) deck-wide, each with a local title;
+  "Constitutive models" of gas and water phase; salinity in violet + SALT badge + "enters four places, never RR" map;
+  CO₂ + CH₄ + H₂ at once (equations 32–37) + side-by-side Cell A numbers. Checks: 48 setups 0 problems (independently
+  re-confirmed in 3 Chromium setups), fit/stress, symbols, notation, links, provenance; screenshots looked at.
