@@ -458,3 +458,11 @@ prohibitions:    8 active (0 promoted)
   13:00 build; links, provenance, fit (1.06 stress) clean. Independently re-verified: dist = Windows = zip; guide/ = out/ =
   Windows copies; v1–v3.1 = baseline hashes (repo and Windows); v3.2–v3.4 unchanged. Slides 46, 47, 17, 23, 39 viewed.
   Phase ph-flash-water:guide-v02+deck-v3.5 done; owner action pending: 05-commit-rev2.sh.
+- 2026-12-09 T-113 owner asks "can we implement with this?": physics and parameters yes (F.5: nothing blocks M1); OPM map
+  stale. Since the guide's pin (opm-common 62b2bce380d5 = PR 5639, 2026-12-07 09:00 UTC; opm-simulators d50cbdc), 19 PRs
+  merged (opm-common master ec6b5a54b, opm-simulators 23acf0302); 16 cited files changed (~45 numbered line refs):
+  MixtureEnthalpy.hpp +132/−29, opmflash.hpp, PHFlash.hpp, PTFlash.hpp, Cubic/PR/RK/SRKParams.hpp,
+  GenericOilGasWaterFluidSystem.hpp +14, Runspec.cpp, FlowProblemComp.hpp +87, CompWellFlash.hpp. Relevant PRs: #5628
+  PHFlashDerivatives (C11, F.5 derivatives), #5651 ENTHALPY keyword [1/6] of totto82's p–h compositional series (S3),
+  #5654 SaltArray dynamic evaluations (C9), owner's #5640 and opm-simulators #7782. Check values are the project's own
+  scripts, not a GEM run. Proposed next: v02.1 refresh of chapters 19–24 against current master; C1–C2 can start.
