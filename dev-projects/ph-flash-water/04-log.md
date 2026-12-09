@@ -485,3 +485,7 @@ prohibitions:    8 active (0 promoted)
   unprimed dp in limited integrals, p_s φ_w^s order. Checks clean (symbols, notation, links, provenance, fit 1.06, 48
   set-ups). Independently verified: dist = Windows = zip; guide/ = out/ (14:31 build); v1–v3.1 = baseline; v3.2–v3.5
   unchanged; built deck has no banned form; slides 11, 14, 28, 35 viewed.
+- 2026-12-09 owner ran 05-commit-rev2.sh twice: 14:10 caa20b4 (guide v02) + 62a2289 (numbers: visc/, props, h2salt,
+  comp, CATALOG; 47 files); 16:06 8f425cf (guide v02 rev 1: Poynting notation, topics sync; 15 files; same subject as
+  caa20b4, body carries rev 1). Tree clean; guide-gem/out/ ignored. Next: C1–C2 (opm-common), C11/S3 after totto82's
+  p–h series (#5652, #5657), C9 vs #5229.
