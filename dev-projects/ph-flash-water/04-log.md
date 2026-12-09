@@ -388,3 +388,27 @@ prohibitions:    8 active (0 promoted)
   gem.py edited (route L Poynting from 0 with Lyckman; default brine with N₂ ln) → gem.json regenerated: route H
   unchanged, route L 26 values changed (x_CO₂ 0.02045019 → 0.019885631), 15 new keys (diff in files/gem-diff-20261208.txt;
   backups gem.py/gem.json.before-20261208 in session files). CATALOG statuses updated (11 read). guide-reviser running.
+- 2026-12-09 resumed after the 2026-12-08 session stalled (three content-filter blocks; both agents had finished):
+  deck v3.2 delivered by deck-finisher (40 slides = 35 + 5; slide 24 "Water into a gas…", slide 37 "How DARTS and
+  Jutul do the same"); guide-reviser applied papers-verify.md (rev 2; [open] closed: N₂ log base, H₂S unit, Li–Nghiem
+  p_ref, Lyckman 0.095, Rowe–Chou H term, JST = LBC, Søreide–Whitson T_c and k_ij, slide 7 CH₄ fit, problem 9). Guide
+  rev 2 assembled and HTML rebuilt. compare-diff-refresher: Difference blocks G2, A2, A3, A4, A5, A7, A8, A9, F3 in line
+  with rev 2; answer (b) aligned with Jossi's V_c.
+- 2026-12-09 gas-viscosity study (owner request T-70): Jossi–Stiel–Thodos via OPM's LBC vs Fenghour 1998 (DARTS at PR
+  density; Jutul :co2brine :salo24 at Spycher RK density) vs NIST (WebBook = Laesecke–Muzny 2017 + Span–Wagner; Jutul's
+  :csp11 table = WebBook within 0.003 %). method/study-guide/numbers/visc/: fetch_nist.py + 17 isotherm files +
+  manifest, visc.py → visc.json + 3 charts, render_doc.py + template (every number from visc.json). Pure CO₂, 313–423 K,
+  5–40 MPa: LBC (PR density) 4.13 % mean / 9.98 % max; Fenghour at NIST density ≤ 2.3 %; DARTS path ≤ 13.18 %; Jutul
+  :salo24 ≤ 31.28 % (RK near critical; wrong root near saturation); Jutul's term below 313.15 K worsens Fenghour. Cell A
+  gas 40.385 μPa s (16.1 [open] closed); impurities −6.63 %. CH₄ 4.26/13.4 %, N₂ 2.31/6.0 %, H₂ 11.49/13.51 % (outside
+  JST). V_c tuning no gain; LBCCOEF fitted to CO₂: CO₂ 1.44/8.61 % but CH₄ 5.56/19.03 %. OPM's LBCco2rich (Lansangan
+  1993) coded, uncalled. Default unchanged (JST via LBC). Study: guide-gem/compare/Gas-Viscosity-JST-Fenghour-NIST-v01
+  (+ HTML, Windows copy); guide 16.1, A header, C.3, E.2 (+8 references), README rev 2.1, topics row; build-html.sh
+  builds four editions; guide.css image rule. Owner script 05-commit-rev2.sh. Deck v3.3 (rev 2 items + viscosity) by
+  deck-v33, in progress.
+- 2026-12-09 deck v3.3 delivered by deck-v33 (dist/Water-OPM-Grid-v3.3 + zip; C:\manipulation\ph-flash-water\Water-OPM-Grid-v3.3,
+  24 files, hashes equal): 40 slides; guide rev 2.1 items on slides 1, 4, 8, 9, 11, 12, 15–20, 23, 31, 37, 38 (N₂ e^{Sm}
+  + GEM switch and default brine values; Li–Nghiem p = 0; Rowe–Chou −½w_sHp²; Lyckman 0.095; JST Eq. 8 + Jossi V_c;
+  slide 9 readout: Cell A gas 40.385 μPa s, ≤ 9.98 % vs NIST, link to the study; slide 37 G6 row revised); all four
+  guide HTML bundled. Checks clean (1.06 stress, 48 setups, symbols, notation, links, provenance). Independently
+  re-checked: dist = Windows copy; bundled HTML = guide-gem/out; v1–v3.1 hashes equal the baseline; v3.2 untouched.
