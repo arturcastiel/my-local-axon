@@ -422,3 +422,39 @@ prohibitions:    8 active (0 promoted)
   44 Backup divider, 45 "Slide 9, input by input" (A.16, B.10); links from 2, 9, 37, recap. Checks clean (1.06 stress,
   48 setups, provenance vs guide and comparison document). Re-verified: dist = Windows; bundled HTML = guide-gem/out;
   v1–v3.3 untouched.
+- 2026-12-09 guide v02 (implementation-ready), owner request T-111: appendix F (95-appendix-F-implementation.md):
+  F.1 component constants with NIST WebBook sources (new: H₂S 373.1 K, 9.0 MPa, ω 0.1005, M 34.081, V_c 98.131 cm³/mol),
+  F.2 gas G1–G7, F.3 water A1–A12 (correlation, paper eq./table/page, status, section, deck input, Cell A check path),
+  F.4 what v02 adds, F.5 still missing + what to do. Fills (lit-fill agent, held papers + OPM code): H₂ salting-out =
+  Torín-Ollarves & Trusler 2021 Eq. 22 (ln, γ 1.13796 at Cell A; Wang = base-10 refit, −0.18 %); H₂S water k_ij sourced
+  alternative S–W Eq. 17 0.13546 (WinProp 0.1200 kept for GEM parity); Islam–Carlson 2012 CO₂ viscosity factor
+  [option, basis mole/mass open]; salt enthalpy from OPM Brine (Michaelides + Daubert–Danner) [proposal], a00 sign
+  conflict in OPM (−9633.6 Brine.hpp vs +9633.6 PVT copies) [open]; CO₂ v̄ fit = GEM internal fit to Duan–Sun 2003 (no
+  paper); Harvey 1996 not reprinted anywhere held; no gas–gas PR k_ij in any held paper. Check values (props-values
+  agent, numbers/props.py): Rowe–Chou ρ water 985.242 / brine 1022.085 kg/m³; route H water phase 985.242 (default
+  ρ_aq = ρ_b, made explicit: the spec's mass-without-volume reading gives 1031.689, a trap), gas-term option 998.853;
+  Kestin μ 408.677 (IAPWS 407.948) / 457.4 μPa s; heats of solution CO₂ −12101.75, CH₄ −3615.29, N₂ −1894.51, H₂
+  +1343.03 J/mol; water departure −41861.22 J/mol (IF97 −41890.3); H₂ row with Lyckman v̄ (props.routeHLyckH2). CO₂
+  SSHIFT fitted to NIST 0.02712: no gain → 0. B.10/B.11 tables; A.5/A.7/A.9/A.11/A.12/A.14/A.15 updated; 7.3, 14.x,
+  15.2, 16.2, 25.x, quick path; E.2 refs (Torín-Ollarves & Trusler, Islam & Carlson). Renamed to v02
+  (Water-in-OPM-Flash-Guide-v02, Topics-v02), tools/assemble.sh, ids.lua/post.py/topics_links.py A–F. HTML ×4 built
+  (1,724 xrefs, 0 broken), Windows copies. 05-commit-rev2.sh updated (git add guide-gem; numbers). Deck v3.5 running.
+- 2026-12-09 guide v02 final fixes (after deck v3.5's first delivery): 19.7 steps 3–5 (water-phase density default and
+  option, the trap named), B.0, 26.2 (H₂ salting-out and Kestin's Cell A value no longer open), 19.2 table row and the
+  Part II box (H₂: Torín-Ollarves and Trusler [decision]). B.11 consistency fix: H₂'s heat of solution in 1 mol/kg brine
+  now takes the v02 default's slope (Torín-Ollarves and Trusler, ln): 1443.59 J/mol; route H's Wang input, 1475.49,
+  kept as props.enth.gas.H2.routeH (props.py: ks_torin, ln_gamma(h2=...), checked against h2salt.json; analytic = FD).
+  Part II (7.x pseudocode, pitfalls, summary table) and 14.x pitfall: N₂'s and H₂'s coefficients are the natural-log
+  ones. B.5 and A.9 point to the default's own H₂ factor (1.13796). Guide 87,169 words; HTML ×4 rebuilt (1,732 xrefs,
+  0 broken), Windows copies. Deck v3.5: notes on slides 17 and 41 no longer call 19.7/26.2 stale; guide/ re-bundled.
+  05-commit-rev2.sh message mentions the props change.
+- 2026-12-09 comparison document (Water-Models-OPM-DARTS-Jutul-v01) brought in line with v02: summary A4 adds H₂ e^{k_S m}
+  (Torín-Ollarves–Trusler, ln); A4 text and Difference (H₂ no longer [open]; DARTS copies N₂, Jutul none); A9 summary and
+  text state the default ρ_aq = ρ_b, V_m = M_aq/ρ_b (985.242), option 998.853, trap 1031.689 (the old "gas term off by
+  default" wording read as the trap); H₂S k_ij sourced alternative S–W Eq. 17 0.13546; A10 Islam–Carlson as option,
+  basis [open] (1.08825 vs 1.21198). HTML rebuilt 13:00 (guide 1,732 xrefs, compare 76 guide links, 0 broken); README
+  changelog updated. Deck v3.5 final re-bundle requested.
+- 2026-12-09 deck v3.5 final (C:\manipulation\ph-flash-water\Water-OPM-Grid-v3.5, 24 files): bundled guide/ = guide-gem/out
+  13:00 build; links, provenance, fit (1.06 stress) clean. Independently re-verified: dist = Windows = zip; guide/ = out/ =
+  Windows copies; v1–v3.1 = baseline hashes (repo and Windows); v3.2–v3.4 unchanged. Slides 46, 47, 17, 23, 39 viewed.
+  Phase ph-flash-water:guide-v02+deck-v3.5 done; owner action pending: 05-commit-rev2.sh.
