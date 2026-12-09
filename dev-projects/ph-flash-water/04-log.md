@@ -412,3 +412,13 @@ prohibitions:    8 active (0 promoted)
   slide 9 readout: Cell A gas 40.385 μPa s, ≤ 9.98 % vs NIST, link to the study; slide 37 G6 row revised); all four
   guide HTML bundled. Checks clean (1.06 stress, 48 setups, symbols, notation, links, provenance). Independently
   re-checked: dist = Windows copy; bundled HTML = guide-gem/out; v1–v3.1 hashes equal the baseline; v3.2 untouched.
+- 2026-12-09 owner asks (T-108/109): explain slide 9's Eq. 10 (definition M_V/v_V) and Eq. 11's parameters → guide A.16
+  (every input of Eqs. 9–12 with source and Cell A value, generated from visc.json's lbc breakdown) and B.10 (unit-test
+  targets: ρ_V 506.52 kg/m³, μ 40.385 μPa s; OPM default Ω/R +0.008 %); 19.7 lists all five Jossi ρ_c and ZCRIT
+  precedence. Parameter audit: no term missing; deck must set VCRIT (all, water included), water as a component, BIC
+  water row; open for real decks: gas–gas k_ij, SSHIFT (density vs viscosity trade-off), GEM's JST mixture rule.
+- 2026-12-09 deck v3.4 delivered (dist/Water-OPM-Grid-v3.4 + zip; C:\manipulation\ph-flash-water\Water-OPM-Grid-v3.4,
+  24 files, hashes equal): 45 slides; new 38 (constitutive models, gas side G1–G7), 39 (water side A1–A6), 40 (A7–A12),
+  44 Backup divider, 45 "Slide 9, input by input" (A.16, B.10); links from 2, 9, 37, recap. Checks clean (1.06 stress,
+  48 setups, provenance vs guide and comparison document). Re-verified: dist = Windows; bundled HTML = guide-gem/out;
+  v1–v3.3 untouched.
