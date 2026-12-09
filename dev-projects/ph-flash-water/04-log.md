@@ -466,3 +466,22 @@ prohibitions:    8 active (0 promoted)
   PHFlashDerivatives (C11, F.5 derivatives), #5651 ENTHALPY keyword [1/6] of totto82's p–h compositional series (S3),
   #5654 SaltArray dynamic evaluations (C9), owner's #5640 and opm-simulators #7782. Check values are the project's own
   scripts, not a GEM run. Proposed next: v02.1 refresh of chapters 19–24 against current master; C1–C2 can start.
+- 2026-12-09 T-114 owner: "Poynting explained in different ways; unify notation; check where it needs". Guide v02 rev 1:
+  6.1 defines Poy_i once, exp((1/RT)∫_{p_ref}^{p} v̄_i^∞ dp'), ln k_H = ln k_H(T,p_ref) + ln Poy_i, with a table of
+  uses (default/route H p_s + Harvey; route LN 0 + Li–Nghiem H*; GEM keyword refph/hens/v8; study guide's set p_s IF97 +
+  Wang by quadrature) and Poy_w beside it (f_w• = φ_w^s p_s Poy_w); integrals with limits and dp'; "Poynting factor"/
+  "Poynting integral" only; notation table row + rule "examples drop the gas index"; route LN prose "from p_ref = 0".
+  Where it was missing: −RT²∂lnPoy/∂T for any p_ref (14.2, A.14; no dp_s/dT on route LN), route LN's
+  dln k_ref/dT = dlnφ_w^s/dT + dln p_s/dT − 10³B/T² + 2·10⁶C/T³ (A.14; checked vs gem.py h_ln_ref FD to 1e-10), the
+  pressure slope ∂lnPoy/∂p = v̄/RT (A.8). 56-edit script (files/poy-unify.py; backup files/guide-src-before-poy.tgz).
+  Also found: the topics page was renamed but never synced to v02 (H₂ [open], density "no gas term" = trap, open list)
+  — synced; A.9/A.14 natural-log statements now name N₂ and H₂; 14.2 salt slope adds H₂. Compare doc A3 follows.
+  HTML rebuilt 14:31 (1,754 xrefs, 0 broken); README rev 1 changelog; 05-commit-rev2.sh message extended. Deck v3.6
+  (same notation, check_notation rules) running.
+- 2026-12-09 deck v3.6 delivered (C:\manipulation\ph-flash-water\Water-OPM-Grid-v3.6, 24 files): one Poynting notation.
+  Slide 11 Eq. 15 Poy_i = exp(∫_{p_ref}^{p} v̄ dp'/RT), p_ref = p_s in the legend; slide 28 new row: general T-slope of
+  ln Poy_i (readout: dp_ref/dT = dp_s/dT, 0 on route LN); slides 3, 14, 15, 35: φ_w^s p_s Poy_w order, dp', route LN
+  "Poy_i from p_ref"; slide 4 p_ref row; notes 12, 18, 39, 47. check_notation.py now flags "Poynting term/correction",
+  unprimed dp in limited integrals, p_s φ_w^s order. Checks clean (symbols, notation, links, provenance, fit 1.06, 48
+  set-ups). Independently verified: dist = Windows = zip; guide/ = out/ (14:31 build); v1–v3.1 = baseline; v3.2–v3.5
+  unchanged; built deck has no banned form; slides 11, 14, 28, 35 viewed.
