@@ -489,3 +489,8 @@ prohibitions:    8 active (0 promoted)
   comp, CATALOG; 47 files); 16:06 8f425cf (guide v02 rev 1: Poynting notation, topics sync; 15 files; same subject as
   caa20b4, body carries rev 1). Tree clean; guide-gem/out/ ignored. Next: C1–C2 (opm-common), C11/S3 after totto82's
   p–h series (#5652, #5657), C9 vs #5229.
+- 2026-12-09 T-118 owner: push to a private repo on my remote. Pre-push audit: 275 tracked files, 35 commits, largest
+  blob 3.9 MB (basis/PH-Flash-v3x.html), no PDFs tracked (lit/pdf local only), no secrets (precise scan; base64 fonts
+  excluded), all commits arturcastiel@gmail.com. Owner chose to include basis/owner/ (Negar's pptx, 43 slide PNGs,
+  extract.md) as-is. Created https://github.com/arturcastiel/ph-flash-water (PRIVATE), remote origin, main tracks
+  origin/main; ls-remote main = 8f425cf = local; 35 commits on GitHub.
